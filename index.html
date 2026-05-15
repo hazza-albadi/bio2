@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOL 2102 – Biology II | Interactive Study Summary</title>
+<style>
+:root {
+  --primary:#1a3a5c;
+  --secondary:#c8963e;
+  --accent:#2e7d52;
+  --accent2:#8b2252;
+  --light:#f0f4f8;
+  --dark:#0d1f33;
+  --card-bg:#ffffff;
+  --border:#d0dce8;
+  --text:#1a1a2e;
+  --muted:#6b7280;
+  --success:#059669;
+  --danger:#dc2626;
+  --g1:linear-gradient(135deg,#1a3a5c,#2e5f8a);
+  --g2:linear-gradient(135deg,#c8963e,#e8b860);
+  --g3:linear-gradient(135deg,#2e7d52,#4caf80);
+  --g4:linear-gradient(135deg,#8b2252,#c0436e);
+  --shadow:0 4px 20px rgba(0,0,0,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--light);color:var(--text);font-size:15px;line-height:1.7}
+/* HEADER */
+header{background:var(--g1);color:#fff;padding:28px 20px 20px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+header h1{font-size:1.7rem;font-weight:800;letter-spacing:.5px}
+header p{opacity:.85;font-size:.95rem;margin-top:4px}
+.stats-bar{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.15);border-radius:20px;padding:4px 14px;font-size:.8rem}
+/* NAV */
+nav{background:var(--dark);overflow-x:auto;white-space:nowrap;position:sticky;top:98px;z-index:99;padding:0 10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+nav::-webkit-scrollbar{height:4px}
+nav::-webkit-scrollbar-thumb{background:var(--secondary);border-radius:4px}
+.nav-btn{display:inline-block;color:rgba(255,255,255,.7);padding:12px 16px;cursor:pointer;font-size:.82rem;font-weight:600;border-bottom:3px solid transparent;transition:all .2s;text-transform:uppercase;letter-spacing:.4px}
+.nav-btn:hover,.nav-btn.active{color:#fff;border-bottom-color:var(--secondary)}
+/* SECTIONS */
+.section{display:none;max-width:1100px;margin:0 auto;padding:24px 16px 50px}
+.section.active{display:block}
+/* CARDS */
+.card{background:var(--card-bg);border-radius:14px;box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden;border:1px solid var(--border)}
+.card-header{display:flex;align-items:center;gap:12px;padding:18px 20px;background:linear-gradient(135deg,#f8faff,#eff4fb);border-bottom:2px solid var(--border)}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.card-header h2{font-size:1.1rem;font-weight:700;color:var(--primary)}
+.card-body{padding:20px}
+/* BOXES */
+.rule-box,.note-box,.example-box,.warn-box,.tip-box{border-radius:10px;padding:13px 15px;margin:12px 0;font-size:.9rem;position:relative;padding-left:18px}
+.rule-box{background:#eff6ff;border-left:4px solid #3b82f6;color:#1e3a5f}
+.rule-box::before{content:"📌 Key Concept";display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;color:#3b82f6;margin-bottom:5px}
+.note-box{background:#f0fdf4;border-left:4px solid #22c55e;color:#14532d}
+.note-box::before{content:"💡 Note";display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;color:#16a34a;margin-bottom:5px}
+.example-box{background:#fffbeb;border-left:4px solid #f59e0b;color:#78350f}
+.example-box::before{content:"✏️ Example";display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;color:#d97706;margin-bottom:5px}
+.warn-box{background:#fff1f2;border-left:4px solid #ef4444;color:#7f1d1d}
+.warn-box::before{content:"⚠️ Watch Out";display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;color:#dc2626;margin-bottom:5px}
+.tip-box{background:#faf5ff;border-left:4px solid #8b5cf6;color:#4c1d95}
+.tip-box::before{content:"🎯 Exam Tip";display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;color:#7c3aed;margin-bottom:5px}
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:var(--g1);color:#fff;padding:10px 14px;text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+td{padding:9px 14px;border-bottom:1px solid var(--border)}
+tr:nth-child(even) td{background:#f8faff}
+tr:last-child td{border-bottom:none}
+/* ACCORDION */
+.accordion{border:1px solid var(--border);border-radius:10px;margin:10px 0;overflow:hidden}
+.accordion-header{padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#f8faff;font-weight:600;font-size:.9rem;color:var(--primary);transition:background .2s}
+.accordion-header:hover{background:#eff4fb}
+.accordion-arrow{transition:transform .3s;font-size:.9rem}
+.accordion-body{display:none;padding:14px 16px;background:#fff;border-top:1px solid var(--border);font-size:.88rem}
+.accordion-body.open{display:block}
+.accordion-arrow.open{transform:rotate(180deg)}
+/* MIND MAP */
+.mind-map{background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:14px;padding:20px;margin:14px 0;text-align:center}
+.mind-map-center{background:var(--g1);color:#fff;border-radius:50px;padding:10px 24px;display:inline-block;font-weight:700;font-size:1rem;margin-bottom:18px;box-shadow:0 3px 12px rgba(26,58,92,.3)}
+.mind-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;text-align:left}
+.mind-node{background:#fff;border-radius:10px;padding:12px;border:1.5px solid var(--border);font-size:.85rem}
+.mind-node h4{color:var(--primary);font-size:.88rem;margin-bottom:6px}
+.mind-node ul{padding-left:16px}
+.mind-node li{margin-bottom:3px}
+/* COMPARISON */
+.comparison-box{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin:14px 0;align-items:start}
+.comp-side{padding:14px;border-radius:10px;font-size:.87rem}
+.comp-side.green{background:#f0fdf4;border:1.5px solid #86efac}
+.comp-side.blue{background:#eff6ff;border:1.5px solid #93c5fd}
+.comp-vs{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--muted);font-size:.9rem;padding-top:16px}
+/* STEPS */
+.steps{counter-reset:step;margin:12px 0}
+.step-item{display:flex;gap:12px;margin-bottom:12px;font-size:.88rem}
+.step-num{background:var(--g1);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;margin-top:2px}
+/* MINI QUIZ */
+.mini-q{margin-bottom:16px}
+.mini-opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mini-opt{background:#fff;border:1.5px solid #e0d5c5;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:.87rem;transition:all .25s}
+.mini-opt:hover{border-color:var(--secondary);background:#fdf8f0}
+.mini-opt.correct{border-color:#22c55e!important;background:#f0fdf4!important;color:#15803d!important;font-weight:600}
+.mini-opt.wrong{border-color:#ef4444!important;background:#fef2f2!important;color:#b91c1c!important}
+.mini-exp{display:none;font-size:.83rem;color:#059669;padding:8px 12px;background:#f0fdf4;border-radius:8px;margin-top:6px;border-left:3px solid #22c55e}
+/* FLASHCARDS */
+.flashcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:14px}
+.flashcard{background:#fff;border-radius:12px;padding:0;cursor:pointer;min-height:120px;perspective:1000px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.flashcard-inner{position:relative;width:100%;min-height:120px;transform-style:preserve-3d;transition:transform .5s}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;width:100%;min-height:120px;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;text-align:center}
+.flashcard-front{background:var(--g1);color:#fff;font-weight:600;font-size:.9rem}
+.flashcard-back{background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#166534;transform:rotateY(180deg);font-size:.88rem}
+.flashcard-hint{font-size:.72rem;opacity:.7;margin-top:6px}
+/* QUIZ */
+.quiz-header{background:var(--g1);color:#fff;padding:18px 20px;border-radius:12px;margin-bottom:18px}
+.quiz-progress-bar{background:rgba(255,255,255,.2);border-radius:10px;height:8px;margin:10px 0}
+.quiz-progress-fill{background:var(--secondary);height:8px;border-radius:10px;transition:width .4s}
+.quiz-question{display:none;animation:fadeIn .3s}
+.quiz-question.current{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.question-num{font-size:.78rem;text-transform:uppercase;color:var(--muted);letter-spacing:.5px;margin-bottom:6px}
+.question-text{font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:16px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{background:#fff;border:2px solid var(--border);border-radius:10px;padding:11px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:.9rem;transition:all .2s}
+.option:hover{border-color:var(--secondary);background:#fdf8f0}
+.option.correct{border-color:#22c55e;background:#f0fdf4;color:#15803d}
+.option.wrong{border-color:#ef4444;background:#fef2f2;color:#b91c1c}
+.option-letter{background:var(--primary);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+.option.correct .option-letter{background:#16a34a}
+.option.wrong .option-letter{background:#dc2626}
+.explanation{display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:.87rem;color:#166534}
+.quiz-btn{margin-top:16px;background:var(--g1);color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600;transition:opacity .2s}
+.quiz-btn:hover{opacity:.85}
+.quiz-result{display:none;text-align:center;padding:40px 20px;background:var(--card-bg);border-radius:14px;box-shadow:var(--shadow)}
+.score-circle{width:120px;height:120px;border-radius:50%;background:var(--g3);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;color:#fff}
+.score-circle span:first-child{font-size:2rem;font-weight:800}
+.score-circle span:last-child{font-size:.8rem;opacity:.9}
+#quiz-score-display{font-size:.85rem;opacity:.85;margin-top:6px}
+/* FC TABS */
+.fc-tab-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fc-tab-btn{background:#fff;border:2px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--primary);transition:all .2s}
+.fc-tab-btn.active{background:var(--g1);color:#fff;border-color:transparent}
+.fc-tab-content{display:none}
+.fc-tab-content.active{display:block}
+/* HOME */
+.hero{background:var(--g1);color:#fff;border-radius:14px;padding:28px;margin-bottom:24px;text-align:center}
+.hero h2{font-size:1.5rem;margin-bottom:8px}
+.hero p{opacity:.85;line-height:1.6;max-width:700px;margin:0 auto}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:18px}
+.topic-card{background:#fff;border-radius:12px;padding:16px;text-align:center;cursor:pointer;border:1.5px solid var(--border);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.topic-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.topic-card .tc-icon{font-size:2rem;margin-bottom:8px}
+.topic-card h3{font-size:.88rem;font-weight:700;color:var(--primary)}
+/* BACK TO TOP */
+#btt{position:fixed;bottom:20px;right:20px;background:var(--g1);color:#fff;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;box-shadow:0 3px 12px rgba(0,0,0,.3);display:none;z-index:999;transition:opacity .2s}
+#btt:hover{opacity:.85}
+/* BADGE */
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.72rem;font-weight:700;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-red{background:#fee2e2;color:#991b1b}
+ul.content-list{padding-left:20px}
+ul.content-list li{margin-bottom:5px;font-size:.9rem}
+p.content-p{font-size:.9rem;margin-bottom:8px;line-height:1.6}
+strong{color:var(--primary)}
+/* Section B styles */
+.sectb-box{background:linear-gradient(135deg,#fef3c7,#fde68a20);border-left:4px solid #f59e0b;border-radius:10px;padding:14px 16px;margin:12px 0;font-size:.9rem}
+.sectb-box::before{content:"📝 Section B — Model Answer";display:block;font-weight:700;font-size:.76rem;text-transform:uppercase;color:#b45309;margin-bottom:7px}
+.sectb-q{background:#fff8e6;border-radius:10px;padding:13px;margin:10px 0;border-left:4px solid #f59e0b}
+.sectb-q .sq-label{font-weight:700;color:#92400e;font-size:.82rem;text-transform:uppercase;margin-bottom:6px}
+.sectb-q .sq-text{font-weight:600;color:#1a3a5c;font-size:.9rem;margin-bottom:8px}
+.sectb-a{background:#f0fdf4;border-radius:8px;padding:10px 13px;margin-top:7px;font-size:.87rem;border-left:3px solid #22c55e;color:#166534;display:none;overflow:visible}
+.sectb-a.open{display:block}
+.sectb-a .sa-label{font-weight:700;font-size:.75rem;text-transform:uppercase;color:#059669;margin-bottom:5px}
+.sectb-a .table-wrap{overflow-x:auto;margin:10px 0;border-radius:10px;border:1px solid #86efac;display:block}
+.sectb-a table{width:100%;border-collapse:collapse;font-size:.84rem;display:table}
+.sectb-a th{background:#16a34a;color:#fff;padding:8px 11px;text-align:left;font-size:.77rem;text-transform:uppercase}
+.sectb-a td{padding:7px 11px;border-bottom:1px solid #dcfce7;vertical-align:top}
+.sectb-a tr:nth-child(even) td{background:#f0fdf4}
+.sectb-a tr:last-child td{border-bottom:none}
+.reveal-btn{margin-top:9px;background:var(--g1);color:#fff;border:none;padding:7px 18px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;transition:opacity .2s}
+.reveal-btn:hover{opacity:.85}
+.match-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:8px 0}
+.match-table td{padding:7px 10px;border-bottom:1px solid #e5e7eb}
+.match-table td:first-child{color:#374151;font-weight:500;width:65%}
+.match-table td:last-child{color:#059669;font-weight:700;width:35%}
+@media(max-width:600px){
+  header h1{font-size:1.2rem}
+  .comparison-box{grid-template-columns:1fr;gap:8px}
+  .comp-vs{padding:0}
+  .mind-map-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧬 BIOL 2102 — Biology II</h1>
+  <p>Sultan Qaboos University · Department of Biology · Complete Study Summary v2</p>
+  <p style="font-size:1rem;margin-top:6px;opacity:.9;font-family:'Segoe UI',sans-serif">🤲 دعولي</p>
+  <div class="stats-bar">
+    <span class="stat">📚 13 Topics</span>
+    <span class="stat">🃏 80+ Flashcards</span>
+    <span class="stat">❓ 100 Quiz Questions</span>
+    <span class="stat">📝 Section B Answers</span>
+    <span class="stat">⭐ All Exams Covered</span>
+  </div>
+</header>
+
+<nav>
+  <span class="nav-btn active" onclick="showSection('home')">🏠 Home</span>
+  <span class="nav-btn" onclick="showSection('plants')">🌿 Plant Evolution</span>
+  <span class="nav-btn" onclick="showSection('plantanatomy')">🔬 Plant Anatomy</span>
+  <span class="nav-btn" onclick="showSection('planttransport')">💧 Transport & Nutrition</span>
+  <span class="nav-btn" onclick="showSection('animals')">🐾 Animal Diversity</span>
+  <span class="nav-btn" onclick="showSection('digestion')">🍽️ Digestion</span>
+  <span class="nav-btn" onclick="showSection('circulation')">❤️ Circulation</span>
+  <span class="nav-btn" onclick="showSection('respiration')">🫁 Respiration</span>
+  <span class="nav-btn" onclick="showSection('excretion')">🫘 Excretion</span>
+  <span class="nav-btn" onclick="showSection('nervous')">🧠 Nervous & Hormones</span>
+  <span class="nav-btn" onclick="showSection('homeostasis')">🌡️ Homeostasis</span>
+  <span class="nav-btn" onclick="showSection('ecology')">🌍 Ecology</span>
+  <span class="nav-btn" onclick="showSection('sectionb')">📝 Section B</span>
+  <span class="nav-btn" onclick="showSection('flashcards')">🃏 Flashcards</span>
+  <span class="nav-btn" onclick="showSection('quiz')">📝 Exam Simulator</span>
+</nav>
+
+<!-- =================== HOME =================== -->
+<div class="section active" id="home">
+  <div class="hero">
+    <h2>Welcome to BIOL 2102 Study Hub 🎓</h2>
+    <p>This interactive summary covers ALL topics from your lecture slides and past exams (Fall 2018, Spring 2015, Fall 2019). Use the tabs to navigate topics, flip flashcards, and test yourself with the full exam simulator.</p>
+  </div>
+  <div class="mind-map">
+    <div class="mind-map-center">BIOL 2102 — Biology II</div>
+    <div class="mind-map-grid">
+      <div class="mind-node"><h4>🌿 Plant Biology</h4><ul><li>Plant evolution & groups</li><li>Anatomy & tissues</li><li>Transport & nutrition</li><li>Reproduction</li></ul></div>
+      <div class="mind-node"><h4>🐾 Animal Diversity</h4><ul><li>Invertebrate phyla</li><li>Vertebrate classes</li><li>Comparative anatomy</li></ul></div>
+      <div class="mind-node"><h4>🍽️ Physiology</h4><ul><li>Digestion</li><li>Circulation</li><li>Respiration</li><li>Excretion</li></ul></div>
+      <div class="mind-node"><h4>🧠 Control Systems</h4><ul><li>Nervous system</li><li>Hormones & endocrine</li><li>Homeostasis</li></ul></div>
+      <div class="mind-node"><h4>🌍 Ecology</h4><ul><li>Distribution & abundance</li><li>Population dynamics</li><li>Community ecology</li><li>Biodiversity</li></ul></div>
+    </div>
+  </div>
+  <h3 style="color:var(--primary);margin:20px 0 14px;font-size:1.1rem">📌 Quick Navigation</h3>
+  <div class="topic-grid">
+    <div class="topic-card" onclick="showSection('plants')"><div class="tc-icon">🌿</div><h3>Plant Evolution</h3></div>
+    <div class="topic-card" onclick="showSection('plantanatomy')"><div class="tc-icon">🔬</div><h3>Plant Anatomy</h3></div>
+    <div class="topic-card" onclick="showSection('planttransport')"><div class="tc-icon">💧</div><h3>Transport & Nutrition</h3></div>
+    <div class="topic-card" onclick="showSection('animals')"><div class="tc-icon">🐾</div><h3>Animal Diversity</h3></div>
+    <div class="topic-card" onclick="showSection('digestion')"><div class="tc-icon">🍽️</div><h3>Digestion</h3></div>
+    <div class="topic-card" onclick="showSection('circulation')"><div class="tc-icon">❤️</div><h3>Circulation</h3></div>
+    <div class="topic-card" onclick="showSection('excretion')"><div class="tc-icon">🫘</div><h3>Excretion</h3></div>
+    <div class="topic-card" onclick="showSection('nervous')"><div class="tc-icon">🧠</div><h3>Nervous & Hormones</h3></div>
+    <div class="topic-card" onclick="showSection('ecology')"><div class="tc-icon">🌍</div><h3>Ecology</h3></div>
+    <div class="topic-card" onclick="showSection('quiz')"><div class="tc-icon">📝</div><h3>Exam Simulator</h3></div>
+  </div>
+</div>
+
+<!-- =================== PLANT EVOLUTION =================== -->
+<div class="section" id="plants">
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🌿</div><h2>Plant Origins — Connection to Charophycea Algae</h2></div>
+    <div class="card-body">
+      <p class="content-p">Plants are most closely related to <strong>Charophycea algae (e.g. Chara)</strong>. Evidence includes:</p>
+      <ul class="content-list">
+        <li>Cellulose synthesis in <strong>rosette complexes</strong> (not linear arrays)</li>
+        <li>Cell walls with high % cellulose</li>
+        <li>Similar <strong>peroxisomes</strong> (enzyme organelles)</li>
+        <li>Flagellated sperm similar in both</li>
+        <li>At cell division, cell plates form from a <strong>phragmoplast</strong></li>
+        <li>Genetic analysis shows similar genes</li>
+      </ul>
+      <div class="tip-box">Exam Q: "At cell division, both plants and Charophycea have X" — Answer: <strong>A phragmoplast</strong> (c)</div>
+      <div class="rule-box"><strong>5 features plants have that Charophycea do NOT:</strong><br>1. Apical meristems (growth at tips only)<br>2. Alternation of generations (sporophyte + gametophyte)<br>3. Sporopollenin-coated spores (resist desiccation)<br>4. Archegonia & antheridia (gamete organs)<br>5. Embryos remain dependent on parent</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">🌱</div><h2>Plant Evolution: Mosses → Ferns → Gymnosperms → Angiosperms</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Group</th><th>Vascular?</th><th>Seeds?</th><th>Fruit?</th><th>Key Feature</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mosses (Bryophytes)</strong></td><td>❌ No</td><td>❌ No</td><td>❌ No</td><td>Rhizoids, gametophyte dominant, needs water</td></tr>
+            <tr><td><strong>Ferns (Pterophyta)</strong></td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td><td>Spores in sori (underside of leaves)</td></tr>
+            <tr><td><strong>Conifers (Gymnosperms)</strong></td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td><td>Naked seeds, pollen (wind), needle leaves</td></tr>
+            <tr><td><strong>Angiosperms</strong></td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>Flowers, double fertilisation, fruit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🌾 Mosses (Bryophytes) — Most Primitive</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>No vascular tissue → only a few cm tall</li>
+            <li>No true roots → use <strong>rhizoids</strong> for attachment only (not absorption)</li>
+            <li>No true leaves → single layer of identical cells</li>
+            <li>Need water for sperm to swim to egg</li>
+            <li><strong>Gametophyte is dominant</strong>; sporophyte is parasitic on it</li>
+            <li>Found in wet conditions (e.g., beside streams in Oman)</li>
+          </ul>
+          <div class="warn-box">Mosses have only a gametophyte generation? FALSE — they have BOTH sporophyte and gametophyte, but the sporophyte is parasitic. Answer to "not true about mosses": <strong>e) They have only a gametophyte generation</strong></div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🌿 Ferns (Pterophyta)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Have vascular tissue (xylem & phloem) → can grow taller</li>
+            <li>Have true roots and true leaves</li>
+            <li>Spores in <strong>sori (sporangia)</strong> on underside of leaves</li>
+            <li>Gametophyte = small prothallus (hermaphrodite, needs water)</li>
+            <li><strong>Sporophyte is dominant</strong> (opposite of mosses)</li>
+            <li>Still depend on water for fertilisation</li>
+          </ul>
+          <div class="tip-box">Exam Q: "Vascular plants with spores in sporangia on underside of leaves" → <strong>Ferns (b)</strong></div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🌲 Conifers (Gymnosperms)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>No swimming sperm needed — use <strong>pollen tubes</strong></li>
+            <li>Pollen = male gametophyte in sporopollenin coat (wind transported)</li>
+            <li>Seeds have: embryo + food supply + sail for wind dispersal</li>
+            <li>Fruit NOT formed because <strong>ovary is absent</strong> (seeds are "naked")</li>
+            <li>Needle leaves: small surface area, thick cuticle, long-lasting</li>
+            <li>Survive in sub-arctic & harsh mountain conditions</li>
+            <li>Oman's only conifer: <strong>Juniper</strong> in Northern Hajer mountains</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🌸 Angiosperms (Flowering Plants)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Flowers attract animal pollinators (insects) with colour, scent & nectar</li>
+            <li>Flower parts: <strong>Sepals</strong> (protect bud) → <strong>Petals</strong> (colour) → <strong>Stamens/Anthers</strong> (pollen) → <strong>Carpel/Stigma</strong> (receives pollen) → <strong>Ovary</strong> (eggs)</li>
+            <li><strong>Double fertilisation</strong> (unique to angiosperms): 1st sperm + egg = zygote; 2nd sperm + 2 polar nuclei = endosperm</li>
+            <li>Ovary develops into <strong>fruit</strong> for seed dispersal</li>
+          </ul>
+          <div class="rule-box">Double fertilisation: <strong>One sperm + egg; the other + two polar nuclei</strong> (Answer d in exams)</div>
+          <div class="tip-box">Sepal = protects flower bud. NOT directly involved in pollination/fertilisation — so it's the correct answer to "which floral part is NOT involved in pollination"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">🌾</div><h2>Monocots vs Eudicots</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Characteristic</th><th>Monocots</th><th>Eudicots</th></tr></thead>
+          <tbody>
+            <tr><td>Cotyledons</td><td>1</td><td>2</td></tr>
+            <tr><td>Leaf veins</td><td>Parallel</td><td>Net (branching)</td></tr>
+            <tr><td>Vascular bundles (stem)</td><td>Scattered, many</td><td>Ring arrangement, few</td></tr>
+            <tr><td>Roots</td><td>Fibrous (no taproot)</td><td>Taproot system</td></tr>
+            <tr><td>Flower parts</td><td>Sets of 3</td><td>Sets of 4 or 5</td></tr>
+            <tr><td>Pollen</td><td>1 pore</td><td>3 pores</td></tr>
+            <tr><td>Pith (stem)</td><td>Absent</td><td>Center, large, well-developed</td></tr>
+            <tr><td>Examples</td><td>Grasses, palms, orchids, lilies</td><td>Most "flowers", trees</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example-box">Scutellum = cotyledon in monocots (single, very thin, does NOT store food — it ABSORBS food from endosperm). <em>Incorrect</em> statement: "It stores food for the seed" → d is wrong</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ: plants -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Plant Evolution</div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Which structure do bryophytes use to anchor themselves to the ground?</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Cuticles</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Antheridia</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Rhizoids</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Spores</div>
+      </div>
+      <div class="mini-exp">💡 Rhizoids are chains of identical cells used for attachment only, not water absorption. They are not true roots.</div>
+    </div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. Fruits are NOT formed in gymnosperms because:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Fertilisation is absent</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Seeds are not formed</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Pollination is absent</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Ovary is absent</div>
+      </div>
+      <div class="mini-exp">💡 In gymnosperms, seeds are "naked" because there is no ovary to develop into a fruit. Fertilisation and pollination DO occur.</div>
+    </div>
+    <div class="mini-q" data-correct="1">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">3. A cross-section of a tree trunk shows 9 rings. How old is the tree?</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) 9 months</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) 9 years</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) 90 years</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) 36 months</div>
+      </div>
+      <div class="mini-exp">💡 Each ring = 1 year (one dark winter ring + lighter summer ring = 1 year of growth).</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== PLANT ANATOMY =================== -->
+<div class="section" id="plantanatomy">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🌳</div><h2>Plant Organs: Roots, Stems, Leaves</h2></div>
+    <div class="card-body">
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🌱 Roots</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Functions: <strong>anchoring + water/mineral absorption</strong></li>
+            <li>Monocots: <strong>fibrous roots</strong> (shallow, no taproot)</li>
+            <li>Dicots & conifers: <strong>taproot</strong> (deep, strong support)</li>
+            <li>Root hairs = extensions of epidermal cells → huge surface area for absorption</li>
+          </ul>
+          <p class="content-p"><strong>Root zones (tip to up):</strong></p>
+          <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Root cap</strong> — protects apical meristem; secretes polysaccharide slime</div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Cell division</strong> — apical meristem; rapid mitosis</div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Cell elongation</strong> — cells enlarge ×10; pushes root downward</div></div>
+            <div class="step-item"><div class="step-num">4</div><div><strong>Cell maturation</strong> — cells differentiate and begin to function</div></div>
+          </div>
+          <div class="tip-box">Exam Q: Order of zones from tip upward → Root cap → Cell division → Cell elongation → Cell maturation (Answer a)</div>
+          <div class="rule-box"><strong>Suberin</strong> is found in cell walls of the <strong>Endodermis</strong>. It forms the Casparian strip that controls water entry into xylem.</div>
+          <p class="content-p"><strong>Specialised roots:</strong></p>
+          <ul class="content-list">
+            <li><strong>Pneumatophores</strong> — aerial roots in mangroves; function = <strong>respiration</strong></li>
+            <li>Buttress/stilt roots — support in rainforest</li>
+            <li>Storage roots — carrots, sweet potatoes, parsnips</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🌿 Stems</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Support leaves & raise them to light</li>
+            <li>Transport water up (xylem) and food down (phloem)</li>
+            <li><strong>Apical dominance</strong>: terminal bud inhibits axillary buds via auxin</li>
+          </ul>
+          <div class="rule-box">Bulbs, stolons, tubers = modified <strong>stems</strong> (NOT roots!)<br>• Bulbs = modified buds (onions)<br>• Stolons = horizontal stems for asexual reproduction (strawberries)<br>• Tubers = underground stems (potatoes)<br>• Rhizomes = underground stolons (ginger)</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🍃 Leaves & Specialised Leaves</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <p class="content-p">Dicot leaf structure (cross-section):</p>
+          <ul class="content-list">
+            <li><strong>Palisade mesophyll</strong> (upper) — tightly packed, specialised for <strong>photosynthesis</strong></li>
+            <li><strong>Spongy mesophyll</strong> (lower) — loosely packed, gas exchange</li>
+            <li>Epidermis secretes waxy cuticle; stomata mainly on lower surface</li>
+            <li>Guard cells control stomatal opening (water loss regulation)</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Specialised Leaf</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>Tendrils</td><td>Climbing — wrap around other plants</td></tr>
+                <tr><td>Aloe (thick leaves)</td><td>Water storage in arid conditions</td></tr>
+                <tr><td>Bracts</td><td>Petal-like, attract pollinators (e.g. Bougainvillea)</td></tr>
+                <tr><td>Spines (in Euphorbia)</td><td>Defence + reduced water loss</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="warn-box">Cacti spines and strawberries are NOT specialised leaves. Cacti spines = modified leaves, but the question may ask for something that is NOT — <strong>strawberries are modified stems (stolons)</strong>, not leaves!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#ede9fe">🔬</div><h2>Plant Tissues</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tissue Type</th><th>Cell Type</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Dermal</strong></td><td>Epidermis, root hairs, trichomes, guard cells</td><td>Protection, absorption, gas exchange</td></tr>
+            <tr><td><strong>Vascular — Xylem</strong></td><td>Dead cells with lignin walls; vessels & tracheids</td><td>Water transport + structural support</td></tr>
+            <tr><td><strong>Vascular — Phloem</strong></td><td>Living sieve tubes + companion cells</td><td>Sugar (sucrose) transport</td></tr>
+            <tr><td><strong>Ground — Sclerenchyma</strong></td><td>Dead at maturity; thick lignin walls</td><td>Structural support; fibres</td></tr>
+            <tr><td><strong>Ground — Collenchyma</strong></td><td>Living; uneven thick walls</td><td>Flexible support</td></tr>
+            <tr><td><strong>Ground — Parenchyma</strong></td><td>Living, thin walls</td><td>Photosynthesis, storage, metabolism</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box"><strong>Sclerenchyma</strong> = surrounded by lignin → thick, tough walls → dead at maturity. This is the answer to "ground tissue cell type surrounded by lignin".</div>
+      <div class="note-box"><strong>Trichomes</strong> (epidermal hairs) = special outgrowths that secrete substances to deter herbivores. Answer to "special epidermal outgrowths that deter herbivores".</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">📏</div><h2>Plant Growth — Meristems</h2></div>
+    <div class="card-body">
+      <div class="comparison-box">
+        <div class="comp-side green"><strong>Primary Growth (Apical)</strong><br>At tips of stems & roots<br>→ Plant grows <em>longer</em><br>Occurs in all plants</div>
+        <div class="comp-vs">VS</div>
+        <div class="comp-side blue"><strong>Secondary Growth (Lateral)</strong><br>Vascular cambium + cork cambium<br>→ Plant grows <em>fatter / wider</em><br>Only in perennials (dicots, conifers)</div>
+      </div>
+      <ul class="content-list">
+        <li><strong>Vascular cambium</strong> → produces more xylem (inside) and phloem (outside)</li>
+        <li>Annual rings: thin-walled large cells in spring/summer (light ring); thick-walled small cells in autumn/winter (dark ring)</li>
+        <li><strong>Cork cambium</strong> → produces cork cells (suberin-coated, dead) → forms <strong>bark</strong></li>
+        <li><strong>Lenticels</strong> = pores through bark for gas exchange in tall trees</li>
+      </ul>
+      <div class="tip-box">Dividing cells are found in: apical meristems, lateral meristems, vascular cambium, cork cambium. NOT in <strong>fibre cells</strong> (dead at maturity).</div>
+      <div class="rule-box">Most gas exchange in tall trees → through <strong>lenticels</strong> (not stomata, which are mainly on leaves)</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Plant Anatomy</div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. The ground tissue cell type surrounded by lignin making cell walls thick and tough is:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Angular collenchyma</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Palisade parenchyma</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Chlorenchyma</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Sclerenchyma</div>
+      </div>
+      <div class="mini-exp">💡 Sclerenchyma cells are surrounded by lignin, making thick tough walls. They are dead at maturity.</div>
+    </div>
+    <div class="mini-q" data-correct="1">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. In the root, suberin is found in the cell walls of:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Xylem vessels</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Endodermis</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Pericycle</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Cortex</div>
+      </div>
+      <div class="mini-exp">💡 Suberin forms the Casparian strip in the endodermis, which forces all water to pass through the cell membrane (controlling mineral uptake).</div>
+    </div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">3. Growth that increases the diameter of a plant is called:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Primary growth</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Horizontal growth</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Longitudinal growth</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Secondary growth</div>
+      </div>
+      <div class="mini-exp">💡 Secondary growth increases diameter (girth) via vascular cambium and cork cambium. Primary growth increases length.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== TRANSPORT & NUTRITION =================== -->
+<div class="section" id="planttransport">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">💧</div><h2>Water Transport in Plants</h2></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step-item"><div class="step-num">A</div><div><strong>Entry from soil into roots</strong> — diffusion into root hairs or via mycorrhizal hyphae (extend up to 3m away)</div></div>
+        <div class="step-item"><div class="step-num">B</div><div><strong>Crossing the cortex</strong> — 3 pathways:<br>• <em>Apoplast</em>: through cell walls (not entering cell)<br>• <em>Symplast</em>: through cytoplasm via plasmodesmata<br>• <em>Tonoplast</em>: through vacuoles (slowest, least important)</div></div>
+        <div class="step-item"><div class="step-num">C</div><div><strong>Crossing the endodermis</strong> — Casparian strip (suberin) forces water into symplast; controls mineral selection</div></div>
+        <div class="step-item"><div class="step-num">D</div><div><strong>Up the xylem</strong> — via transpiration pull (cohesion-tension)</div></div>
+        <div class="step-item"><div class="step-num">E</div><div><strong>Transpiration</strong> — evaporation from leaf mesophyll → pulls water column upward</div></div>
+      </div>
+      <div class="rule-box"><strong>Transpiration pull aided by:</strong> Adhesion forces + Cohesion forces + Capillary action + Surface tension in leaf<br><strong>NOT aided by: High relative humidity</strong> (high humidity REDUCES transpiration)</div>
+      <div class="tip-box">Exam Q: "Transpiration pull aided by all EXCEPT" → Answer: <strong>Relative humidity (d)</strong></div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🔬 Stomata Opening Mechanism</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div>Blue light at dawn detected by blue light receptors on guard cells</div></div>
+            <div class="step-item"><div class="step-num">2</div><div>Signal to H⁺-ATPases → pump H⁺ OUT of guard cells</div></div>
+            <div class="step-item"><div class="step-num">3</div><div>Loss of positive charge → negative charge builds inside guard cells</div></div>
+            <div class="step-item"><div class="step-num">4</div><div>K⁺ ions diffuse INTO guard cells → high osmotic potential</div></div>
+            <div class="step-item"><div class="step-num">5</div><div>Water enters guard cells by osmosis → cells become turgid</div></div>
+            <div class="step-item"><div class="step-num">6</div><div>Cellulose microfibrils expand</div></div>
+            <div class="step-item"><div class="step-num">7</div><div>Guard cells bend apart → stomata open</div></div>
+            <div class="step-item"><div class="step-num">8</div><div>CO₂ enters → photosynthesis begins</div></div>
+          </div>
+          <div class="note-box">Guard cells open when CO₂ level decreases (used up in photosynthesis). They close in the dark and during drought (ABA hormone signal).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">🍬</div><h2>Phloem Transport — Sugar Movement</h2></div>
+    <div class="card-body">
+      <ul class="content-list">
+        <li>Sucrose transported in <strong>sieve tubes</strong> (living cells connected by sieve plates)</li>
+        <li>Companion cells maintain sieve tubes (which have no nucleus)</li>
+        <li><strong>Loading</strong>: Proton pumps push H⁺ out → co-transport brings H⁺ + sucrose back in (active, against gradient)</li>
+        <li><strong>Pressure flow</strong>: High sucrose → high osmotic pressure → water enters → pressure pushes sucrose along tube</li>
+      </ul>
+      <div class="note-box">Unlike xylem (dead cells, one-way), phloem can transport in <strong>both directions</strong> (up and down) using living sieve tubes.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🌱</div><h2>Plant Nutrition — Nitrogen Cycle</h2></div>
+    <div class="card-body">
+      <p class="content-p">Most plants obtain nitrogen from the soil as <strong>nitrates (NO₃⁻)</strong>. Nitrogen is a limiting factor because air is 80% N₂ but plants cannot use it directly.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bacteria Type</th><th>Process</th><th>Source → Product</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ammonifying bacteria</strong></td><td>Ammonification</td><td>Dead plant/animal proteins → <strong>Ammonia</strong></td></tr>
+            <tr><td><strong>Nitrifying bacteria</strong></td><td>Nitrification</td><td>Ammonia → <strong>Nitrates</strong></td></tr>
+            <tr><td><strong>Nitrogen-fixing bacteria</strong> (Rhizobium)</td><td>Nitrogen fixation</td><td>N₂ gas → <strong>NH₄⁺</strong> (ammonium)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box"><strong>Leghemoglobin</strong> in root nodules of Leguminosae: <strong>removes O₂ from nodules</strong> (bacteroids need anaerobic conditions for nitrogen fixation). It does NOT promote O₂ availability — it scavenges/removes it!</div>
+      <div class="note-box">Ectomycorrhizae: found mainly in <strong>coniferous and dicot trees</strong>. When infecting a root, <strong>root hairs die</strong> (replaced by fungal hyphae). Endomycorrhizae: found in most annual plants, root hairs remain.</div>
+      <div class="tip-box">Exam Q: "Ammonifying bacteria get nitrogen from" → <strong>Dead plants (e)</strong></div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Transport & Nutrition</div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Most plants obtain nitrogen from the soil in the form of:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Free nitrogen gas</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Ammonia</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Nitrates</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Nitric acid</div>
+      </div>
+      <div class="mini-exp">💡 Plants absorb nitrates (NO₃⁻) from the soil via root hairs. They cannot use N₂ gas directly.</div>
+    </div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. The main function of leghemoglobin in root nodules is to:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Generate ATP for nitrogen fixation</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Promote oxygen availability to nodules</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Convert N₂ into ammonia</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Remove oxygen from the nodules</div>
+      </div>
+      <div class="mini-exp">💡 Leghemoglobin removes (scavenges) O₂ from nodules because nitrogen-fixing bacteroids require anaerobic conditions to function.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ANIMAL DIVERSITY =================== -->
+<div class="section" id="animals">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fce7f3">🐾</div><h2>Animal Kingdom Overview</h2></div>
+    <div class="card-body">
+      <div class="rule-box"><strong>Evolutionary trends in Protostomes:</strong><br>
+        Symmetry: Radial (primitive) → Bilateral (associated with movement & head)<br>
+        Mesoderm: None (sponges) → 2 layers/diploblastic (Cnidaria) → 3 layers/triploblastic (all others)<br>
+        Body cavity: Solid (flatworms) → Coelom (Annelids+)<br>
+        Gut: None → Gastrovascular cavity → True gut (mouth to anus)
+      </div>
+      <div class="tip-box">Diploblastic = 2 layers (ectoderm + endoderm) — Cnidaria only<br>Triploblastic = 3 layers (ectoderm + mesoderm + endoderm) — all higher animals</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">🦋</div><h2>Major Invertebrate Phyla</h2></div>
+    <div class="card-body">
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🧽 Porifera (Sponges)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Most primitive — <strong>no tissues or organs</strong></li>
+            <li><strong>Choanocytes</strong> (collar cells) — filter feeding via flagellum + sticky mucus</li>
+            <li><strong>Amoebocytes</strong> — digest food, secrete spicules (skeleton), reproduction</li>
+            <li>Spicules of silica or CaCO₃ form skeleton</li>
+            <li><strong>Monoecious (hermaphrodites)</strong> — protandrous (male first, then female)</li>
+            <li><strong>No respiratory or circulatory system</strong></li>
+            <li>Closely related to <strong>choanoflagellates</strong></li>
+          </ul>
+          <div class="warn-box">"Sponges have a well-developed respiratory and circulatory system" → FALSE — this is the incorrect statement in exam questions</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🪼 Cnidaria (Jellyfish, Corals, Hydra)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Diploblastic (ectoderm + endoderm, no mesoderm)</li>
+            <li>Radial symmetry</li>
+            <li><strong>Nematocysts</strong> — stinging cells for <strong>killing/capturing prey</strong></li>
+            <li><strong>Cnidocyte</strong> = cell containing the nematocyst</li>
+            <li>Gastrovascular cavity (not a true gut)</li>
+            <li>Mostly predators on invertebrates</li>
+            <li>Two body forms: polyp (sessile) and medusa (free-swimming)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🪱 Platyhelminthes (Flatworms)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Class</th><th>Example</th><th>Key Feature</th></tr></thead>
+              <tbody>
+                <tr><td>Turbellaria</td><td>Planaria</td><td>Free-living; can regenerate; NO well-developed digestive sys</td></tr>
+                <tr><td>Trematoda (Flukes)</td><td>Schistosoma, liver fluke</td><td>Parasitic; suckers; complex life cycle; snail as intermediate host</td></tr>
+                <tr><td>Cestoda (Tapeworms)</td><td>Taenia</td><td>Parasitic; proglottids; no digestive system; hooks+suckers on scolex</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rule-box"><strong>Tapeworm facts:</strong> Has proglottids (each with own reproductive system) + hooks & suckers on scolex + NO nervous system + NO well-developed digestive system (absorbs through skin) + humans = primary host, cows = secondary</div>
+          <div class="tip-box"><strong>Planaria</strong> can constrict through the middle and regenerate both halves. Schistosoma has a ciliated aquatic larval stage (parasite of snails first).</div>
+          <p class="content-p"><strong>Fluke adaptations for parasitic life:</strong> suckers (attachment), no eyes (not needed), thick cuticle (resist host enzymes), elaborate reproductive system, complex life cycle, lost locomotory organs</p>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🐌 Mollusca</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Class</th><th>Example</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Polyplacophora</td><td>Chitons</td><td>8 shell plates; marine</td></tr>
+                <tr><td>Gastropoda</td><td>Snails, slugs</td><td>Radula for feeding; snails = hermaphrodites; nudibranchs = no shell</td></tr>
+                <tr><td>Bivalvia</td><td>Oysters, mussels</td><td>Filter feeders; foot for burrowing; no radula</td></tr>
+                <tr><td>Cephalopoda</td><td>Squid, octopus</td><td>NOT hermaphrodites; closed blood system; largest brain of invertebrates</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rule-box">Hermaphrodites in Mollusca: <strong>Snails ✅</strong> — NOT Squids or Octopus (separate sexes)</div>
+          <div class="tip-box">Octopus more advanced than oyster: better nervous system (large brain, good eyesight), closed blood system, foot replaced by 10 tentacles with suckers, shell replaced by light internal chitin rod</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🪱 Annelida (Segmented Worms)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li><strong>Closed blood circulatory system</strong></li>
+            <li>Longitudinal + circular muscles</li>
+            <li>Coelom = efficient <strong>hydrostatic skeleton</strong></li>
+            <li><strong>Nephridia</strong> = excretory organs</li>
+            <li>Earthworm chaetae: few per segment (oligochaeta); Polychaeta: parapodia with many chaetae</li>
+            <li>Leech saliva contains <strong>hirudin</strong> (anticoagulant = prevents blood clotting)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🦗 Arthropoda</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Jointed exoskeleton (chitin) — biggest challenge: growth requires <strong>ecdysis</strong> (moulting)</li>
+            <li>Jointed legs allow complex movement</li>
+            <li>Terrestrial excretion via <strong>Malpighian tubules</strong></li>
+            <li>Tracheal system for respiration (insects)</li>
+            <li>Insects = most successful land animals</li>
+          </ul>
+          <div class="rule-box"><strong>5 advantages of jointed exoskeleton:</strong> protection, waterproofing, muscle attachment, jointed legs for movement, support on land</div>
+          <div class="note-box"><strong>Insect metamorphosis (ecdysis)</strong>: advanced insects have larva very different from adult (holometabolous); primitive insects = larva similar to adult</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>⭐ Echinodermata</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Adult: radial symmetry; larva: bilateral symmetry → phylum shows both!</li>
+            <li>Water vascular system filled with <strong>coelomic fluid</strong></li>
+            <li>Move using <strong>hundreds of tube feet</strong> aided by water vascular system</li>
+            <li>Madreporite = water intake pore</li>
+            <li><strong>No respiratory system</strong> (gas exchange through skin/tube feet)</li>
+          </ul>
+          <div class="tip-box">Primitive features of Echinoderms: no brain, radial symmetry (sessile ancestor), no respiratory system, simple nervous system (nerve ring), no head</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🐟</div><h2>Vertebrates</h2></div>
+    <div class="card-body">
+      <div class="rule-box"><strong>4 Chordate characteristics:</strong> 1) Pharyngeal slits 2) Hollow dorsal nerve cord 3) Notochord 4) Post-anal tail</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Class</th><th>Key Features</th><th>Circulation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Agnatha (Lamprey)</strong></td><td>No lower jaw; cartilage skeleton; no fins; filter feeder</td><td>1 circuit</td></tr>
+            <tr><td><strong>Chondrichthyes (Sharks)</strong></td><td>Cartilaginous skeleton; TMNO in blood (protects from urea damage)</td><td>Single</td></tr>
+            <tr><td><strong>Osteichthyes (Bony Fish)</strong></td><td>Swim bladder filled with <strong>air</strong>; lateral line</td><td>Single</td></tr>
+            <tr><td><strong>Amphibia (Frogs)</strong></td><td>Breathe through <strong>skin</strong> (moist) + primitive lungs; partial double circulation</td><td>Partial double (3-chambered heart)</td></tr>
+            <tr><td><strong>Reptiles</strong></td><td>Amniotic egg; dry scales; ectotherms</td><td>Partial double</td></tr>
+            <tr><td><strong>Birds</strong></td><td>Feathers (insulation); parabronchi lungs; endotherms; air sacs</td><td>Full double (4-chambered)</td></tr>
+            <tr><td><strong>Mammals</strong></td><td>Hair/fur; mammary glands; endotherms; 4-chambered heart</td><td>Full double</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box"><strong>Monotremes</strong> = most primitive mammals: lay eggs (e.g. platypus, echidna)<br><strong>Marsupials</strong> = born premature, develop in pouch (e.g. kangaroo)<br><strong>Placentals</strong> = develop fully inside mother</div>
+      <div class="rule-box"><strong>Shark adaptations for fast swimming:</strong> cartilage skeleton (light), snake-like body movement, paired fins for stability, huge liver (stores light oils = buoyancy + food), streamlined body</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Animal Diversity</div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. In Cnidaria, nematocysts have the function of:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Reproduction</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Storing food</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Killing/capturing prey</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Digesting food</div>
+      </div>
+      <div class="mini-exp">💡 Nematocysts are stinging cells used to capture and kill prey. Digestion occurs separately in the gastrovascular cavity.</div>
+    </div>
+    <div class="mini-q" data-correct="0">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. Which animal in phylum Mollusca IS a hermaphrodite?</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Snails</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Squids</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Octopus</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Chitons</div>
+      </div>
+      <div class="mini-exp">💡 Snails (Gastropods) are hermaphrodites. Squids and octopus (Cephalopods) have separate sexes.</div>
+    </div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">3. Radial symmetry is usually exhibited in animals that are:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Live in water</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Have tentacles</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Attached to substratum (sessile)</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Have ciliary feeding</div>
+      </div>
+      <div class="mini-exp">💡 Sessile animals (attached to one place) benefit from radial symmetry as they need to detect food coming from all directions.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== DIGESTION =================== -->
+<div class="section" id="digestion">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fce7f3">🍽️</div><h2>Human Digestive System</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Region</th><th>Function</th><th>Key Secretions</th></tr></thead>
+          <tbody>
+            <tr><td>Mouth</td><td>Mechanical + chemical digestion; forms bolus</td><td>Amylase (breaks starch)</td></tr>
+            <tr><td>Stomach</td><td>Protein digestion; kill bacteria; stores food (chyme)</td><td>HCl, pepsin; oesophageal valve prevents vomiting</td></tr>
+            <tr><td>Duodenum</td><td>Main site of chemical digestion</td><td>Bile (emulsifies fat), pancreatic enzymes (amylase, lipase, trypsin), bicarbonates (neutralise acid)</td></tr>
+            <tr><td>Ileum</td><td>Absorption via villi; Na⁺ co-transport for glucose & amino acids</td><td>—</td></tr>
+            <tr><td>Colon</td><td>Water & salt reabsorption</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box"><strong>Fat digestion pathway:</strong><br>1. Bile salts emulsify fats (break into small droplets)<br>2. Lipase digests fat into fatty acids + glycerol<br>3. Packaged into micelles<br>4. Inside ileum cells → triglycerides + phospholipids + cholesterol coated with protein = <strong>chylomicrons</strong><br>5. Chylomicrons enter <strong>lymphatic system</strong> (not blood directly)</div>
+      <div class="note-box">Lipase requires bile salts because bile salts <strong>emulsify fat into small droplets</strong> (increase surface area), NOT because they activate lipase or change pH.</div>
+      <div class="tip-box">Chylomicrons are formed <strong>inside cells of the ileum</strong> (intracellular)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🐄</div><h2>Comparative Digestion — Ruminants & Herbivores</h2></div>
+    <div class="card-body">
+      <p class="content-p"><strong>Ruminant stomach (e.g., cow) — 4 chambers:</strong></p>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div><strong>Rumen + Reticulum</strong> — Symbiotic bacteria break down cellulose (NOT flagellates — flagellates are in primitive herbivores like termites)</div></div>
+        <div class="step-item"><div class="step-num">2</div><div><strong>Omasum</strong> — cud partially dehydrated</div></div>
+        <div class="step-item"><div class="step-num">3</div><div><strong>Abomasum</strong> — true stomach; digested by cow's own enzymes</div></div>
+        <div class="step-item"><div class="step-num">4</div><div><strong>Small intestine</strong> — digestion and absorption completed</div></div>
+      </div>
+      <div class="warn-box">Ruminants have <strong>symbiotic bacteria</strong> (not flagellates) and their own cells do NOT secrete cellulase or amylase — bacteria do the work!</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Digestion</div>
+    <div class="mini-q" data-correct="1">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Most digestive enzymes are secreted by:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) The liver</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) The pancreas</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) The stomach</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) The ileum</div>
+      </div>
+      <div class="mini-exp">💡 The pancreas secretes amylase, lipase, trypsin, and bicarbonates into the duodenum — making it the main source of digestive enzymes.</div>
+    </div>
+    <div class="mini-q" data-correct="0">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. The correct order for fat digestion and absorption is:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Bile emulsify → lipase digest → micelles → chylomicrons → lymph</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Lipase digest → bile emulsify → micelles → chylomicrons → blood</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Bile emulsify → micelles → lipase → chylomicrons → blood</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Micelles → lipase → bile → chylomicrons → lymph</div>
+      </div>
+      <div class="mini-exp">💡 Order: 4-5-3-2-1 = Bile emulsify (4) → Lipase digest (5) → Micelles form (3) → Chylomicrons formed (2) → Enter lymph (1)</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== CIRCULATION =================== -->
+<div class="section" id="circulation">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fee2e2">❤️</div><h2>Vertebrate Blood Circulations</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Animal</th><th>Heart Chambers</th><th>Circulation Type</th></tr></thead>
+          <tbody>
+            <tr><td>Fish</td><td>2 (1 atrium + 1 ventricle)</td><td>Single circulation</td></tr>
+            <tr><td>Frogs</td><td>3 (2 atria + 1 ventricle)</td><td><strong>Partial double</strong> (pulmocutaneous circuit)</td></tr>
+            <tr><td>Reptiles</td><td>3 (partial septum in ventricle)</td><td>Partial double</td></tr>
+            <tr><td>Birds & Mammals</td><td>4 (2 atria + 2 ventricles)</td><td><strong>Full double circulation</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box"><strong>Human circulation order (pulmonary + systemic):</strong><br>Vena cava → Right atrium → Right ventricle → Pulmonary artery → Lungs → Pulmonary vein → Left atrium → Left ventricle → Aorta → Body</div>
+      <div class="rule-box"><strong>4 Heart Valves:</strong><br>A) Pulmonary valve (right ventricle → pulmonary artery)<br>B) Tricuspid valve (right atrium → right ventricle)<br>C) Bicuspid/Mitral valve (left atrium → left ventricle)<br>D) Aortic valve (left ventricle → aorta)</div>
+      <div class="tip-box">Blood pressure highest in: <strong>Aorta</strong>. Pacemaker (SA node) located in: <strong>Right Atrium</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">🫀</div><h2>Heart Beat Control & Blood Vessels</h2></div>
+    <div class="card-body">
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>⚡ Heartbeat Control</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li><strong>SA node</strong> (sinoatrial / pacemaker) → in right atrium → starts each heartbeat</li>
+            <li>Impulse spreads across atria → both atria contract</li>
+            <li>Reaches <strong>AV node</strong> (atrioventricular) → small delay → impulse to Bundle of His → Purkinje fibres → both ventricles contract</li>
+            <li><strong>Atrioventricular valves</strong> (bicuspid & tricuspid) are closed by <strong>papillary muscles</strong></li>
+            <li>External control: SA node speeds up via impulses from <strong>medulla</strong> (brainstem)</li>
+          </ul>
+          <div class="note-box">AV valves close when ventricles contract (not when atria contract). Semilunar valves close when ventricles relax.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🔬 Capillaries & Blood Pressure</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Capillaries have low pressure because: <strong>narrow diameter = high friction</strong></li>
+            <li><strong>Capillary vasoconstriction</strong> due to <strong>sphincter muscles</strong></li>
+            <li>When resting: only <strong>30%</strong> of capillaries are open (dilated)</li>
+            <li>Veins in legs return blood to heart via: <strong>negative pressure during respiration</strong> (blood sucked upwards)</li>
+          </ul>
+          <div class="tip-box">Platelet plugs form when <strong>platelets contact collagen</strong> (exposed when blood vessel breaks). NOT due to lymphocytes or clotting factors directly.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🫁 Respiration — Frogs vs Humans vs Birds</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Animal</th><th>Respiratory Organ</th><th>Key Feature</th></tr></thead>
+              <tbody>
+                <tr><td>Frogs</td><td>Skin + primitive lungs</td><td><strong>Only absorb part of O₂ through lungs</strong> (rest through skin). Frogs keep skin moist to breathe through it.</td></tr>
+                <tr><td>Humans</td><td>Alveoli in lungs</td><td>Diaphragm + intercostals expand chest. Residual air always remains.</td></tr>
+                <tr><td>Birds</td><td>Parabronchi + air sacs</td><td>Parabronchi absorb O₂ (replace alveoli). Air sacs pump air. Counter-current flow = very efficient.</td></tr>
+                <tr><td>Insects</td><td>Tracheal system</td><td><strong>Trachea transport air</strong> directly to tissues (no blood transport of O₂)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🩸 Gas Transport in Blood</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li><strong>Oxygen</strong>: transported attached to haemoglobin (inside red blood cells)</li>
+            <li><strong>Oxygen dissociation</strong> = <strong>release of O₂ to tissues</strong> (not ionisation, not in lungs)</li>
+            <li><strong>Carbon dioxide</strong>: mostly transported as <strong>bicarbonate ions (HCO₃⁻)</strong> in plasma</li>
+            <li>Carbonic anhydrase enzyme converts CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻ in red blood cells</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Circulation</div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Atrioventricular (AV) valves are:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Closed when the atria contract</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Found at the base of the 2 main arteries</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Closed by papillary muscles</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Have no muscles</div>
+      </div>
+      <div class="mini-exp">💡 AV valves (bicuspid and tricuspid) are held closed by papillary muscles (chordae tendineae strings) to prevent backflow when ventricles contract.</div>
+    </div>
+    <div class="mini-q" data-correct="1">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. In the lungs of birds, which structure absorbs oxygen (replacing alveoli)?</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Air sacs</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Parabronchi</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Bronchioles</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Trachea</div>
+      </div>
+      <div class="mini-exp">💡 Parabronchi are the gas exchange surfaces in bird lungs. Air sacs pump air through the parabronchi (they don't absorb O₂ directly).</div>
+    </div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">3. Oxygen dissociation refers to:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Ionisation of oxygen in water</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Oxygen attaching to haemoglobin</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) O₂ being absorbed in lungs</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Release of oxygen to the tissues</div>
+      </div>
+      <div class="mini-exp">💡 Oxygen dissociation = haemoglobin releasing O₂ to the tissues (not in lungs). Loading of O₂ occurs in the lungs.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== EXCRETION =================== -->
+<div class="section" id="excretion">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#ede9fe">🫘</div><h2>Osmoregulation & Nitrogenous Waste</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Animal</th><th>Waste Type</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td>Aquatic animals (fish, tadpoles)</td><td><strong>Ammonia</strong></td><td>Diffuses out through gills; water abundant to dilute it</td></tr>
+            <tr><td>Terrestrial mammals, frogs</td><td><strong>Urea</strong></td><td>Less toxic; needs less water; made in liver</td></tr>
+            <tr><td>Insects, birds, reptiles</td><td><strong>Uric acid</strong></td><td>Very little water needed; solid form; saves water on land</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box">Ammonia NOT excreted by land animals because it <strong>needs to be diluted in large quantities of water</strong> (highly toxic). This is not about production cost or weight.</div>
+      <div class="note-box"><strong>Marine fish osmoregulation:</strong> Constant drinking + excrete excess salts through gills + produce concentrated urine (lose salt to sea; gain water by drinking)</div>
+      <div class="note-box"><strong>Freshwater animals:</strong> Constantly lose salt; constantly gain water → produce dilute urine + actively absorb salts</div>
+      <div class="tip-box"><strong>Sharks</strong>: TMNO (trimethylamine oxide) in blood <strong>protects against damage from high urea levels</strong>. It doesn't replace NaCl or make blood isosmotic directly.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">🏥</div><h2>Human Kidney — Nephron</h2></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div><strong>Ultrafiltration</strong> (Bowman's capsule / Glomerulus)<br>→ <strong>Podocytes</strong> form filtration slits → exclude large molecules (proteins, cells)<br>→ 19% of blood filtered = 180L filtrate/day</div></div>
+        <div class="step-item"><div class="step-num">2</div><div><strong>Proximal Tubule</strong> (cortex)<br>→ Na⁺ co-transport: all glucose + amino acids reabsorbed<br>→ 65% of water reabsorbed by osmosis<br>→ All food substances recovered</div></div>
+        <div class="step-item"><div class="step-num">3</div><div><strong>Loop of Henle</strong> (medulla)<br>→ Descending: permeable to water only → water leaves by osmosis<br>→ Ascending (thin): permeable to salt only → NaCl leaves<br>→ Ascending (thick): Na⁺ pumped out actively → creates high medullary OP<br>→ Further 15% water absorbed</div></div>
+        <div class="step-item"><div class="step-num">4</div><div><strong>Distal Tubule</strong><br>→ Na⁺/K⁺ pumps (controlled by <strong>Aldosterone</strong>)<br>→ Aldosterone: ↑ Na⁺/K⁺ pumps when blood Na⁺ low or K⁺ high</div></div>
+        <div class="step-item"><div class="step-num">5</div><div><strong>Collecting Duct</strong><br>→ Water permeable only if <strong>ADH (antidiuretic hormone)</strong> present<br>→ ADH produced when dehydrated → concentrated urine<br>→ No ADH → dilute urine (20% lost)</div></div>
+      </div>
+      <div class="rule-box"><strong>Podocytes</strong>: form ultrafilter to exclude large molecules (proteins, blood cells) from entering the filtrate.</div>
+      <div class="tip-box">Exam Q on nephron diagram:<br>• Part pointed at collecting duct = ADH control (answer c)<br>• Part pointed at loop of Henle descending = reabsorbs water (answer b)</div>
+      <div class="note-box"><strong>Vasa recta capillaries</strong>: run counter-current to Loop of Henle. Remove water but not salt from medulla. Respond to both <strong>aldosterone and ADH</strong>.</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Excretion</div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Podocytes in the kidney have the function of:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Transporting urea into the kidney</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Reabsorbing salts</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Creating very high blood pressure</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Forming an ultrafilter to exclude large molecules</div>
+      </div>
+      <div class="mini-exp">💡 Podocytes have filtration slits that form the ultrafilter, preventing proteins and blood cells from entering the filtrate while allowing small molecules through.</div>
+    </div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. Water reabsorption in the collecting duct is controlled by:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Aldosterone</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Epinephrine</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) ADH (anti-diuretic hormone)</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Angiotensin</div>
+      </div>
+      <div class="mini-exp">💡 ADH (produced when dehydrated) makes the collecting duct permeable to water, allowing water reabsorption and producing concentrated urine.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== NERVOUS & HORMONES =================== -->
+<div class="section" id="nervous">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fce7f3">🧠</div><h2>Nervous System</h2></div>
+    <div class="card-body">
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>⚡ Action Potential & Resting Potential</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="rule-box"><strong>Resting potential (-70mV):</strong><br>Na⁺/K⁺ pumps: 3 Na⁺ out, 2 K⁺ in per cycle → more cations outside<br>K⁺ leak channels: K⁺ diffuses out until equilibrium at -70mV<br>Result: inside = negative, outside = positive</div>
+          <div class="rule-box"><strong>Action Potential sequence:</strong><br>1. Stimulus raises pd to <strong>-55mV threshold</strong><br>2. Na⁺ voltage-gated channels open → Na⁺ floods IN → <strong>Depolarisation</strong> to +20mV<br>3. Na⁺ channels close; K⁺ channels open → K⁺ floods OUT → <strong>Repolarisation</strong><br>4. K⁺ channels slow to close → <strong>Hyperpolarisation</strong> to -100mV<br>5. Na⁺/K⁺ pumps restore ions → <strong>Latent period</strong></div>
+          <div class="tip-box">The rise in pd (depolarisation) is due to Na⁺ entering. The fall (repolarisation) is due to K⁺ leaving. The diagram shows: resting → local potential → threshold → depolarisation → repolarisation → hyperpolarisation</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🔗 Synaptic Transmission</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div>Action potential arrives at synaptic knob</div></div>
+            <div class="step-item"><div class="step-num">2</div><div>Ca²⁺ channels open → Ca²⁺ enters</div></div>
+            <div class="step-item"><div class="step-num">3</div><div>Ca²⁺ moves vesicles of <strong>acetylcholine</strong> to membrane → released into synaptic cleft</div></div>
+            <div class="step-item"><div class="step-num">4</div><div>Acetylcholine binds receptors → Na⁺ channels open → depolarise next cell</div></div>
+            <div class="step-item"><div class="step-num">5</div><div><strong>Cholinesterase</strong> breaks down acetylcholine → receptor available for next impulse</div></div>
+          </div>
+          <div class="note-box">Cholinesterase <strong>breaks down</strong> acetylcholine from receptors (NOT manufactures it, NOT releases it). This ends the impulse and resets the synapse.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🏗️ Neuron Structure & Glial Cells</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Dendrites → Cell body → Axon → Synaptic knobs</li>
+            <li><strong>Schwann cells</strong> wrap axon in <strong>myelin</strong> (fat = insulator); maintain axon (food, O₂)</li>
+            <li>Myelin = insulator → prevents impulse loss; speeds transmission</li>
+            <li>Nodes of Ranvier = gaps in myelin → saltatory conduction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">💊</div><h2>Hormones & Endocrine System</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Gland</th><th>Hormone</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td>Hypothalamus</td><td>Releasing hormones (neurohormones)</td><td>Control anterior pituitary</td></tr>
+            <tr><td>Anterior pituitary</td><td>TSH, ACTH, GH, FSH, LH</td><td>Control other glands</td></tr>
+            <tr><td>Posterior pituitary</td><td><strong>ADH</strong>, Oxytocin</td><td>ADH = water reabsorption; Oxytocin = uterine contractions</td></tr>
+            <tr><td>Thyroid</td><td>Thyroxine</td><td>Controls <strong>metabolic rate</strong></td></tr>
+            <tr><td>Pancreas (β cells)</td><td>Insulin</td><td>↓ blood glucose (cells take up glucose)</td></tr>
+            <tr><td>Pancreas (α cells)</td><td>Glucagon</td><td>↑ blood glucose</td></tr>
+            <tr><td>Adrenal cortex</td><td>Aldosterone, Cortisol</td><td>Aldosterone: Na⁺/K⁺ balance; Cortisol: stress</td></tr>
+            <tr><td>Adrenal medulla</td><td><strong>Epinephrine</strong> (adrenaline)</td><td>Fight/flight: ↑ heart rate, ↑ blood glucose, ↑ breathing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box"><strong>Negative feedback example:</strong> High blood glucose → insulin released → cells take up glucose → blood glucose falls → insulin stops. Lowering blood glucose after a meal = NEGATIVE feedback.</div>
+      <div class="tip-box"><strong>Insulin</strong>: almost all cells have insulin receptors because <strong>insulin is required for cells to take up glucose</strong>.</div>
+      <div class="note-box"><strong>Angiotensin</strong>: increases vasoconstriction of arteries (raises blood pressure). Produced when blood pressure is too low. Different from aldosterone (which controls Na⁺).</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Nervous & Hormones</div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Cholinesterase is used to:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Manufacture acetylcholine</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Release acetylcholine into the cleft</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Open Na⁺ channels</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Break down acetylcholine from receptors</div>
+      </div>
+      <div class="mini-exp">💡 Cholinesterase breaks down acetylcholine that is attached to receptors, clearing the synapse so it is ready for the next impulse.</div>
+    </div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. Which hormone controls the metabolic rate?</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) ADH</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Insulin</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Thyroxine</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Aldosterone</div>
+      </div>
+      <div class="mini-exp">💡 Thyroxine (from thyroid gland) controls the overall metabolic rate of the body.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ECOLOGY =================== -->
+<div class="section" id="ecology">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🌍</div><h2>Ecology Fundamentals</h2></div>
+    <div class="card-body">
+      <div class="rule-box">Ecology = study of the factors that control the <strong>distribution and abundance</strong> of species (Andrewartha's definition)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concept</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Biome</strong></td><td>Large-scale ecosystem defined by climate (e.g., rainforest, desert, savanna)</td></tr>
+            <tr><td><strong>Habitat</strong></td><td>Specific area within a biome where organism lives</td></tr>
+            <tr><td><strong>Niche</strong></td><td>The full role of a species within its community (what it eats, when, where, etc.)</td></tr>
+            <tr><td><strong>Competitive exclusion</strong></td><td>Only ONE species can occupy a niche in a habitat at a time</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box"><strong>Factors controlling distribution:</strong> Climate (main factor), Dispersal ability, Behaviour, Predation, Pathogens, Competition</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">📊</div><h2>Population Ecology</h2></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dispersion Pattern</th><th>Cause</th></tr></thead>
+          <tbody>
+            <tr><td>Random</td><td>Resources equally distributed</td></tr>
+            <tr><td>Clumped (most common)</td><td>Distribution of suitable microhabitats / resources</td></tr>
+            <tr><td>Uniform</td><td><strong>Territorial behaviour</strong> (spacing out individuals)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-box"><strong>Survivorship Curves:</strong><br>Type 1: Most mortality in old age (humans, large mammals)<br>Type 2: Constant mortality throughout life<br>Type 3: Most mortality in young stage (fish, plants, invertebrates)</div>
+      <div class="rule-box"><strong>Population overshoot</strong> = population exceeds carrying capacity. Due to: <strong>short generation period</strong> (population grows faster than resources decrease).</div>
+      <div class="note-box"><strong>Keystone species</strong>: has a major effect on the <strong>diversity</strong> of the microhabitat (out of proportion to its abundance). Not necessarily the most abundant species.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">🌳</div><h2>Biodiversity & Conservation</h2></div>
+    <div class="card-body">
+      <p class="content-p"><strong>Biodiversity increases with:</strong></p>
+      <ul class="content-list">
+        <li>Closer proximity to equator (warmer, more stable climate)</li>
+        <li>More microhabitats available</li>
+        <li>Larger habitat size (more species fit)</li>
+        <li>Closeness of similar habitats (immigration)</li>
+        <li>Longer time habitat has existed (more species evolved)</li>
+      </ul>
+      <div class="rule-box">Sahara desert has LOW diversity because: <strong>very few different microhabitats</strong> (not just because it's hot or small)</div>
+      <div class="note-box"><strong>Buffer zones</strong> around nature reserves = allow <strong>non-destructive human activities</strong>. They do help habitat fragmentation problems by connecting habitat patches.</div>
+      <div class="tip-box">Edge effects REDUCE diversity: the boundary between 2 habitats has species from both, but few specialists → generalist species dominate → diversity drops</div>
+    </div>
+  </div>
+
+  <!-- MINI QUIZ -->
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Ecology</div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. A uniform distribution in a population is usually caused by:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Poor seed distribution</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Wind dispersal of seeds</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Distribution of microhabitats</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Territorial behaviour</div>
+      </div>
+      <div class="mini-exp">💡 Territorial behaviour causes individuals to space out evenly, resulting in a uniform distribution pattern.</div>
+    </div>
+    <div class="mini-q" data-correct="0">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. The Competitive Exclusion Principle states that:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Only one species can occupy a niche in a habitat</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Only the most competitive individuals survive</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Competition limits maximum abundance of a species</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Competition causes species to become specialised</div>
+      </div>
+      <div class="mini-exp">💡 The competitive exclusion principle states that two species cannot occupy the same ecological niche in the same habitat at the same time.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== RESPIRATION =================== -->
+<div class="section" id="respiration">
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">🫁</div><h2>Respiratory Membranes — Requirements</h2></div>
+    <div class="card-body">
+      <div class="rule-box"><strong>4 requirements of any respiratory membrane:</strong><br>
+        1. Must have a <strong>layer of water</strong> — O₂ must dissolve first before diffusing into cells<br>
+        2. Very <strong>large surface area</strong> — O₂ has very low solubility in water<br>
+        3. Very <strong>short diffusion paths</strong> — only 2 cell layers between air and blood<br>
+        4. Extensive <strong>blood capillary network</strong> — to pick up O₂ and maintain gradient
+      </div>
+      <div class="note-box">Terrestrial animals must have <strong>internal</strong> respiratory organs because they need a dry skin to reduce water loss — but the respiratory surface must stay wet.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🐸</div><h2>Respiration Across Animal Groups</h2></div>
+    <div class="card-body">
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🐸 Frogs — Primitive Lungs (Positive Pressure)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li><strong>Positive pressure breathing</strong>: mouth expands → sucks air in through nose → floor of mouth raises → squeezes air into lungs</li>
+            <li>Expiration = passive (lungs deflate like balloon)</li>
+            <li>Very <strong>inefficient</strong>: lungs already full of old air before inspiration</li>
+            <li>Frogs survive because they are ectotherms (low MR) and much O₂ absorbed through <strong>moist skin</strong></li>
+          </ul>
+          <div class="tip-box">Frogs' lungs differ from humans because they <strong>only absorb part of the oxygen needed</strong> — the rest comes through the skin. Also they pump air IN (positive pressure) vs humans sucking air in (negative pressure).</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🧑 Human Lungs (Negative Pressure)</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Air: nose → trachea → 2 bronchi → bronchioles → alveoli (300 million bubble-shaped)</li>
+            <li>Bronchi/bronchioles have: C-shaped cartilage rings (prevent collapse) + water layer + mucus</li>
+            <li><strong>Inspiration</strong>: ribs raised outward (intercostals contract) + diaphragm flattens → increases volume → air sucked in</li>
+            <li><strong>Expiration at rest</strong>: both diaphragm and intercostals <strong>relax</strong> → ribs sink → air squeezed out</li>
+          </ul>
+          <div class="rule-box"><strong>Lung volumes:</strong><br>
+            • <strong>Tidal volume</strong> = air inspired/expired during normal breath (~0.5 L)<br>
+            • <strong>Vital capacity</strong> = maximum air after maximal inhalation (~4.5 L)<br>
+            • <strong>Residual volume</strong> = air remaining after maximal expiration — prevents alveoli collapse<br>
+            • <strong>Dead space</strong> = air in bronchi that never reaches alveoli
+          </div>
+          <div class="warn-box">Exam trap: "When you exhale, both diaphragm and rib muscles contract" → <strong>FALSE</strong> — at REST, expiration is passive (muscles relax). They contract only during forced expiration.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🐦 Bird Lungs — Through-flow System</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Air sacs act as <strong>pumps</strong> (not gas exchange organs — few capillaries)</li>
+            <li><strong>Parabronchi</strong> = actual gas exchange (replace alveoli)</li>
+            <li>Air flows in a <strong>circle</strong>: mouth → posterior air sacs → parabronchi → anterior air sacs → mouth</li>
+            <li>Capillaries run <strong>counter-current</strong> to air flow → bigger gradient → more efficient O₂ uptake</li>
+            <li>Allows flight at high altitudes where O₂ is very low</li>
+          </ul>
+          <div class="rule-box">Parabronchi <strong>absorb</strong> O₂ (replace alveoli). Air sacs <strong>pump</strong> air. Counter-current = more efficient than alveoli.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🦗 Insect Tracheal System</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <ul class="content-list">
+            <li>Trachea = system of tubes <strong>transporting air directly to all tissues</strong></li>
+            <li>O₂ diffuses from air in trachea directly into cells — no blood transport needed</li>
+            <li>This is why insects have an <strong>open blood system</strong> (blood doesn't carry O₂)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAcc(this)"><span>🩸 Gas Transport in Blood</span><span class="accordion-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gas</th><th>How Transported</th><th>%</th></tr></thead>
+              <tbody>
+                <tr><td>O₂</td><td>Attached to haemoglobin (inside RBCs)</td><td>~98%</td></tr>
+                <tr><td>CO₂</td><td>As <strong>bicarbonate ions (HCO₃⁻)</strong> in plasma</td><td>~70%</td></tr>
+                <tr><td>CO₂</td><td>Dissolved in plasma</td><td>~7%</td></tr>
+                <tr><td>CO₂</td><td>Attached to haemoglobin</td><td>~23%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rule-box"><strong>Oxygen dissociation</strong> = release of O₂ from haemoglobin <strong>to the tissues</strong> (NOT in lungs, NOT ionisation of oxygen)</div>
+          <div class="note-box">Earthworms have LOW haemoglobin in blood plasma → if concentration too high it raises osmotic pressure → sucks water out of surrounding cells. Humans solved this by putting haemoglobin <strong>inside red blood cells</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Respiration</div>
+    <div class="mini-q" data-correct="4">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Frogs' lungs differ from human lungs because they:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Are surrounded by muscle</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Are part of the mouth</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Are expanded by sucking air in</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Are expanded by muscles on cartilage</div>
+        <div class="mini-opt" onclick="pickMini(this,4)">E) Only absorb part of O₂ needed (rest through skin)</div>
+      </div>
+      <div class="mini-exp">💡 Frogs are ectotherms with low metabolic rate — their primitive lungs absorb only part of the oxygen needed. The rest is absorbed through their moist skin (cutaneous respiration).</div>
+    </div>
+    <div class="mini-q" data-correct="1">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. In bird lungs, parabronchi:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Air sacs absorb the oxygen</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Parabronchi absorb the oxygen (replace alveoli)</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Parabronchi transport air to alveoli</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Air sacs pump air in and out</div>
+      </div>
+      <div class="mini-exp">💡 Parabronchi are the gas exchange surfaces in bird lungs. Their counter-current capillary flow makes them more efficient than mammalian alveoli.</div>
+    </div>
+    <div class="mini-q" data-correct="2">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">3. In an insect, trachea are used for:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Pumping air like lungs</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Dissolving O₂ into blood</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Passing O₂ directly to the tissues</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Transporting air around the body</div>
+      </div>
+      <div class="mini-exp">💡 Insect trachea carry air directly to all tissues. O₂ diffuses from the trachea into cells without needing the blood to transport it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== HOMEOSTASIS =================== -->
+<div class="section" id="homeostasis">
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fce7f3">🌡️</div><h2>Homeostasis</h2></div>
+    <div class="card-body">
+      <div class="rule-box"><strong>Homeostasis</strong> = the ability to maintain a constant internal environment.<br>
+        Works via <strong>negative feedback</strong>: if a variable rises → bring it down; if it falls → bring it up (reverse the change).
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Normal Value</th><th>Effector/Reservoir</th></tr></thead>
+          <tbody>
+            <tr><td>Body temperature</td><td>37.5°C</td><td>Muscles (produce heat), sweat glands (lose heat)</td></tr>
+            <tr><td>Blood glucose</td><td>100 mg/100 ml</td><td>Glycogen in liver (convert to glucose or store)</td></tr>
+            <tr><td>Blood Ca²⁺</td><td>Constant</td><td>Bones (reservoir)</td></tr>
+            <tr><td>Blood Na⁺, K⁺</td><td>Constant</td><td>Kidneys (aldosterone control)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip-box">Homeostasis requires: <strong>Receptors</strong> (monitor level) → <strong>Control unit</strong> (brain) → <strong>Effectors</strong> (change the factor)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">♨️</div><h2>Thermoregulation — Ectotherms vs Endotherms</h2></div>
+    <div class="card-body">
+      <div class="comparison-box">
+        <div class="comp-side green">
+          <strong>Endotherms 🔥</strong><br>(Birds & Mammals)<br><br>
+          Produce heat <strong>internally</strong> by muscle contraction + metabolism<br><br>
+          ✅ High sustained activity (aerobic)<br>
+          ✅ Active in cold/hot environments<br>
+          ✅ Constant body temperature<br><br>
+          ❌ Need much MORE food<br>
+          ❌ Expensive for small animals (high surface area:volume)
+        </div>
+        <div class="comp-vs">VS</div>
+        <div class="comp-side blue">
+          <strong>Ectotherms 🌞</strong><br>(Fish, Amphibia, Reptiles)<br><br>
+          Gain heat <strong>from sun</strong>; control by behaviour<br><br>
+          ✅ Survive on very little food<br>
+          ✅ Short burst of energy (anaerobic)<br><br>
+          ❌ Cannot work in cold/dark<br>
+          ❌ Low sustained activity<br>
+          ❌ Body temp not precise
+        </div>
+      </div>
+      <div class="rule-box"><strong>Metabolic rate (MR)</strong> = rate at which ATP is used up by biochemical processes.<br>
+        High MR → rapid nervous response, locomotion, digestion → requires high body temperature.<br>
+        1 glucose → aerobic = <strong>36-38 ATP</strong>; anaerobic = only <strong>2 ATP</strong> (glycolysis)
+      </div>
+      <div class="note-box">Ectotherms control temperature <strong>behaviourally</strong>: sunbathe when cold, move to shade when hot. Aquatic ectotherms (fish) have very constant temperature because water temperature is stable.</div>
+      <div class="tip-box">Exam Q: "Which type maintains constant internal body temperature?" → <strong>Endotherm (a)</strong>. "Ectotherms control temperature through" → <strong>behaviour (e)</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🥩</div><h2>Amniotic Egg — Reptiles, Birds, Mammals</h2></div>
+    <div class="card-body">
+      <div class="rule-box"><strong>4 membranes of the amniotic egg:</strong><br>
+        • <strong>Amnion</strong> — surrounds embryo with shock-absorbing liquid (protects from mechanical shock + supports hydration)<br>
+        • <strong>Yolk sac</strong> — holds food supply for embryo<br>
+        • <strong>Allantois</strong> — holds metabolic waste (to be lost at hatching)<br>
+        • <strong>Chorion</strong> — respiratory membrane (facilitates O₂/CO₂ exchange with external environment)<br>
+        • External shell — protects + waterproofs
+      </div>
+      <div class="tip-box">Exam Q "Protects embryo from mechanical shock" → <strong>Amnion</strong>. "Facilitates O₂/CO₂ exchange with environment" → <strong>Chorion</strong></div>
+      <div class="note-box"><strong>Viviparous sharks</strong> = young develop within mother's body (live birth). <strong>Oviparous</strong> = lay eggs. <strong>Ovoviviparous</strong> = eggs hatch inside the uterus.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">🩸</div><h2>Blood Clotting (Full Detail)</h2></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div><strong>Platelet plug (rapid, temporary)</strong>: injury exposes collagen → platelets contact collagen → stick together → form plug</div></div>
+        <div class="step-item"><div class="step-num">2</div><div><strong>Fibrin clot (slow, strong)</strong>: damaged tissue releases <strong>thrombokinase</strong> (enzyme) → converts prothrombin → <strong>thrombin</strong> → converts fibrinogen → <strong>fibrin</strong> → fibrin mesh traps RBCs = clot</div></div>
+      </div>
+      <div class="rule-box"><strong>Key players:</strong><br>
+        • <strong>Thrombokinase</strong> — released when platelets rupture; initiates clotting cascade<br>
+        • <strong>Prothrombin</strong> → converted to <strong>Thrombin</strong><br>
+        • <strong>Fibrinogen</strong> → converted to <strong>Fibrin</strong> (by thrombin)<br>
+        • <strong>Heparin</strong> — anticoagulant (prevents unwanted clotting in blood vessels)
+      </div>
+      <div class="tip-box">Exam Q: "Platelets release enzyme that converts fibrinogen into fibrin" → <strong>Thrombokinase (a)</strong>. Prothrombin is converted TO thrombin (not the one released by platelets).</div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#f0f7ff,#e8f5f0);border-radius:12px;padding:18px 20px;margin:15px 0 25px;border:2px solid #2563eb">
+    <div style="font-weight:700;color:#1a3a5c;font-size:15px;margin-bottom:14px">✅ Quick Assessment — Homeostasis</div>
+    <div class="mini-q" data-correct="3">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">1. Which is an example of NEGATIVE feedback?</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Blood clotting after injury</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Lactation during nursing</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Uterine contractions during labour</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Lowering blood glucose after a meal</div>
+      </div>
+      <div class="mini-exp">💡 Lowering blood glucose = negative feedback: the change (high glucose) triggers a response (insulin release) that reverses it. A, B, C are all positive feedback examples.</div>
+    </div>
+    <div class="mini-q" data-correct="1">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">2. In the amniotic egg, the Chorion has the function of:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Protecting embryo from mechanical shock</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Facilitating O₂/CO₂ exchange with environment</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Holding metabolic waste</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Holding food supply</div>
+      </div>
+      <div class="mini-exp">💡 Chorion = respiratory membrane. Amnion = mechanical shock protection. Allantois = waste. Yolk sac = food.</div>
+    </div>
+    <div class="mini-q" data-correct="0">
+      <div style="font-weight:600;color:#1a3a5c;margin-bottom:8px;font-size:14px">3. When platelets rupture, they release ___ that converts fibrinogen into fibrin:</div>
+      <div class="mini-opts">
+        <div class="mini-opt" onclick="pickMini(this,0)">A) Thrombokinase</div>
+        <div class="mini-opt" onclick="pickMini(this,1)">B) Prothrombin</div>
+        <div class="mini-opt" onclick="pickMini(this,2)">C) Thrombin</div>
+        <div class="mini-opt" onclick="pickMini(this,3)">D) Histamine</div>
+      </div>
+      <div class="mini-exp">💡 Platelets release thrombokinase → converts prothrombin to thrombin → thrombin converts fibrinogen to fibrin (the mesh that forms the clot).</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SECTION B =================== -->
+<div class="section" id="sectionb">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">📝</div><h2>Section B — Short Answer Questions with Model Answers</h2></div>
+    <div class="card-body">
+      <p class="content-p" style="color:var(--muted)">All Section B questions from past exams (Fall 2018, Spring 2015 Tests 1&2, Fall 2019) with complete model answers.</p>
+    </div>
+  </div>
+
+  <!-- PLANTS SB -->
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dcfce7">🌿</div><h2>Plant Topics — Section B</h2></div>
+    <div class="card-body">
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2018 — Q29</div>
+        <div class="sq-text">Nitrogen is an essential nutrient not readily available. Explain how plants obtain nitrogen in a usable form. List the 3 types of bacteria and their role.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-1')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-1">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Ammonifying bacteria</strong>: break down dead plant and animal proteins → release <strong>ammonia (NH₃)</strong> into soil</li>
+            <li><strong>Nitrifying bacteria</strong>: convert ammonia → <strong>nitrates (NO₃⁻)</strong> which plants can absorb through roots</li>
+            <li><strong>Nitrogen-fixing bacteria</strong> (Rhizobium in root nodules of Leguminosae): convert N₂ gas from air → <strong>ammonium ions (NH₄⁺)</strong> → converted to amino acids for the plant. Leghemoglobin removes O₂ to maintain anaerobic conditions for fixation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2018 — Q30 | Fall 2019 — Q30</div>
+        <div class="sq-text">Compare structural characteristics of monocots and eudicots.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-2')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-2">
+          <div class="sa-label">Model Answer</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Characteristic</th><th>Monocots</th><th>Eudicots</th></tr></thead>
+              <tbody>
+                <tr><td>Flower parts</td><td>Sets of 3</td><td>Sets of 4 or 5</td></tr>
+                <tr><td>Vascular bundles (stem)</td><td>Scattered, many</td><td>Ring arrangement, few</td></tr>
+                <tr><td>Veins in leaves</td><td>Parallel</td><td>Net (branching)</td></tr>
+                <tr><td>Roots</td><td>Fibrous (no taproot)</td><td>Taproot system</td></tr>
+                <tr><td>Cotyledons</td><td>1 (scutellum)</td><td>2</td></tr>
+                <tr><td>Pollen</td><td>1 pore</td><td>3 pores</td></tr>
+                <tr><td>Location of sclerenchyma (stem)</td><td>Top and below vascular bundles</td><td>Top of vascular bundles</td></tr>
+                <tr><td>Pith (stem)</td><td>Absent</td><td>Centre, large, well-developed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2018 — Q31</div>
+        <div class="sq-text">List 3 probable steps of seed evolution from wet climate to dry climate. Give a specific plant example for each step.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-3')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-3">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Step 1 — Spores (wet climate)</strong>: Mosses & Ferns — no seeds; spores dispersed by wind; need water for fertilisation; only found in wet habitats</li>
+            <li><strong>Step 2 — Seeds with pollen (semi-dry)</strong>: Gymnosperms (Conifers) — seeds with food + protective coat; pollen carries sperm without water; no fruit; needle leaves reduce water loss</li>
+            <li><strong>Step 3 — Seeds with fruit (dry climate)</strong>: Angiosperms — flowers attract animal pollinators (no need for water); fruit provides seed dispersal and protection; huge diversity of habitats including deserts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2018 — Q32 (compulsory) | Spring 2015 Test 1 — Q32</div>
+        <div class="sq-text">Insects are highly adapted for living on land compared with primitive aquatic Arthropods (Crustacea). Explain 5 adaptations.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-4')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-4">
+          <div class="sa-label">Model Answer — any 5 of:</div>
+          <ul class="content-list">
+            <li><strong>Waterproof exoskeleton</strong> — waxy cuticle prevents desiccation (water loss)</li>
+            <li><strong>Tracheal system</strong> — internal air tubes deliver O₂ directly to tissues without gill surfaces drying out</li>
+            <li><strong>Malpighian tubules</strong> — excrete uric acid (dry/semi-solid) instead of ammonia, conserving water</li>
+            <li><strong>Jointed legs</strong> — raise body off hot/dry ground; allow fast movement on land</li>
+            <li><strong>Wings</strong> — allow flight to find food, mates, escape predators over large distances</li>
+            <li><strong>Internal fertilisation</strong> — no need for water to transmit sperm</li>
+            <li><strong>Resistant eggs</strong> — waterproof egg shell prevents desiccation</li>
+            <li><strong>Compound eyes</strong> — detect movement and colour in bright sunlight on land</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 1 — Q29</div>
+        <div class="sq-text">What are the 5 features showing that plants are more advanced than the Charophycea?</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-5')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-5">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Apical meristems</strong> — growth only at tips of stems and roots</li>
+            <li><strong>Alternation of generations</strong> — sporophyte (diploid) + gametophyte (haploid) life cycle</li>
+            <li><strong>Sporopollenin-coated spores</strong> — tough coat resists desiccation</li>
+            <li><strong>Archegonia and antheridia</strong> — specialised gamete-producing organs</li>
+            <li><strong>Embryos remain dependent</strong> on the parent plant for food and protection</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 1 — Q30</div>
+        <div class="sq-text">Describe the stages of fertilisation in an Angiosperm from pollen landing on stigma until embryo starts to develop.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-6')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-6">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li>Pollen grain (2 haploid cells) lands on stigma and adheres</li>
+            <li>Pollen tube grows down through style → into ovary → through micropyle of ovule</li>
+            <li>2 sperm travel down pollen tube</li>
+            <li><strong>1st sperm + egg</strong> → diploid zygote (becomes embryo)</li>
+            <li><strong>2nd sperm + 2 polar nuclei</strong> → triploid endosperm (food for embryo)</li>
+            <li>This is <strong>double fertilisation</strong> — unique to angiosperms</li>
+            <li>Ovule → seed; ovary → fruit; zygote begins embryo development</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMALS SB -->
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fce7f3">🐾</div><h2>Animal Topics — Section B</h2></div>
+    <div class="card-body">
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 1 — Q31</div>
+        <div class="sq-text">In Platyhelminthes, give 5 adaptations shown by FLUKES for a parasitic life.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-7')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-7">
+          <div class="sa-label">Model Answer — any 5:</div>
+          <ul class="content-list">
+            <li><strong>Suckers</strong> — attach firmly to host tissues</li>
+            <li><strong>Hooks</strong> — additional attachment in some species</li>
+            <li><strong>Thick cuticle (tegument)</strong> — resists host's digestive enzymes</li>
+            <li><strong>Elaborate reproductive system</strong> — produce huge numbers of eggs to ensure some reach next host</li>
+            <li><strong>Loss of unnecessary organs</strong> — no eyes, no locomotory organs (not needed inside host)</li>
+            <li><strong>Complex life cycle</strong> — multiple hosts increase dispersal chances</li>
+            <li><strong>No digestive system</strong> (tapeworms) — absorb pre-digested food through body wall</li>
+            <li><strong>Immune evasion</strong> — surface proteins mimic host's own cells</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 1 — Q32</div>
+        <div class="sq-text">Give 5 advantages to the Arthropoda in having a jointed exoskeleton.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-8')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-8">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Protection</strong> — hard outer shell protects against predators and physical damage</li>
+            <li><strong>Waterproofing</strong> — waxy cuticle prevents water loss on land</li>
+            <li><strong>Muscle attachment</strong> — muscles attach to inside of exoskeleton giving powerful leverage</li>
+            <li><strong>Jointed legs</strong> — allow complex, precise movements (running, flying, swimming)</li>
+            <li><strong>Support on land</strong> — skeleton supports body against gravity without water buoyancy</li>
+            <li><strong>Sensory organs</strong> — bristles on cuticle detect touch, vibrations, chemicals</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 — Q31</div>
+        <div class="sq-text">Fill in table: what makes an octopus more advanced than an oyster?</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-9')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-9">
+          <div class="sa-label">Model Answer</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>System/Structure</th><th>Octopus (Advanced)</th><th>Oyster (Primitive)</th></tr></thead>
+              <tbody>
+                <tr><td>Nervous System</td><td>Very large brain, excellent eyesight, very intelligent, centralised control</td><td>Simple ganglia, no brain, poor senses</td></tr>
+                <tr><td>Blood Circulatory System</td><td>Well-developed <strong>closed</strong> blood system; double circulation; 3 hearts</td><td>Open blood system; haemocoel</td></tr>
+                <tr><td>Foot (replaced by)</td><td>10 tentacles covered in suckers — to hold slippery fish and capture prey</td><td>Foot for burrowing</td></tr>
+                <tr><td>Shell (replaced by)</td><td>Light internal rod of chitin — allows fast movement</td><td>Heavy external shell — protection but slow</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 2 — Q29</div>
+        <div class="sq-text">Explain 5 adaptations of sharks for fast swimming.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-10')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-10">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Cartilage skeleton</strong> — very light compared to bone → less energy to move</li>
+            <li><strong>Snake-like body movement</strong> — whole body undulates to generate propulsion; tail fin assists</li>
+            <li><strong>Paired pectoral and pelvic fins</strong> — stabilise swimming, prevent rolling over</li>
+            <li><strong>Huge liver with light oils</strong> — reduces body density for buoyancy + acts as food reservoir; allows rapid acceleration</li>
+            <li><strong>Smooth streamlined body</strong> — reduces friction with water</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 — Q20</div>
+        <div class="sq-text">What are the 4 common characteristics of chordates?</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-11')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-11">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Pharyngeal slits</strong> — gill slits in pharynx region (may be used for feeding or breathing)</li>
+            <li><strong>Hollow dorsal nerve cord</strong> — runs along back (not solid like invertebrate nerve cord)</li>
+            <li><strong>Notochord</strong> — flexible rod providing support (replaced by vertebrae in vertebrates)</li>
+            <li><strong>Post-anal tail</strong> — tail extending past the anus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHYSIOLOGY SB -->
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#dbeafe">❤️</div><h2>Physiology Topics — Section B</h2></div>
+    <div class="card-body">
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 2 — Q30</div>
+        <div class="sq-text">Explain the functions of the stomach.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-12')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-12">
+          <div class="sa-label">Model Answer — any 5:</div>
+          <ul class="content-list">
+            <li><strong>Mechanical digestion</strong> — muscular walls churn and mix food with gastric juice</li>
+            <li><strong>Protein digestion</strong> — pepsin (enzyme) breaks proteins into polypeptides</li>
+            <li><strong>Acid secretion (HCl)</strong> — kills bacteria; activates pepsinogen → pepsin; maintains pH 2</li>
+            <li><strong>Food storage</strong> — holds food (chyme) before releasing slowly into duodenum</li>
+            <li><strong>Mucus secretion</strong> — protects stomach wall from self-digestion</li>
+            <li><strong>Intrinsic factor</strong> — secreted for vitamin B12 absorption</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 2 — Q31</div>
+        <div class="sq-text">Explain how the heart beat is controlled.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-13')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-13">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>SA node (pacemaker)</strong> in right atrium — produces impulses every 0.8 sec (70 beats/min) → spreads through both atria → atria contract</li>
+            <li><strong>AV node</strong> receives impulse → delays 0.1 sec (lets ventricles fill) → sends impulse to ventricles</li>
+            <li><strong>AV bundles (Bundle of His)</strong> — rapidly transmit impulse through entire ventricular mass → both ventricles contract together</li>
+            <li><strong>External control</strong>: Medulla (brain) speeds up or slows SA node via vagal nerves based on O₂ requirements</li>
+            <li><strong>Epinephrine</strong> — speeds up SA node during activity, excitement, or fear (fight/flight)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Spring 2015 Test 2 — Q32 | Fall 2019 — Q18</div>
+        <div class="sq-text">Explain ultrafiltration in the kidney. How much blood is filtered and how much filtrate is produced per day?</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-14')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-14">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li>Blood enters glomerulus (mass of capillaries) under <strong>high pressure</strong></li>
+            <li><strong>Capillary fenestrations</strong> (holes) — allow small molecules out but not large proteins</li>
+            <li><strong>Podocytes</strong> (filtration slits) — further filter; exclude large molecules; strengthen capillary against bursting</li>
+            <li>Filtrate collects in Bowman's capsule</li>
+            <li><strong>19% of blood</strong> is filtered; remaining 81% enters peritubular capillaries</li>
+            <li>19% filtered = <strong>180 litres of filtrate per day</strong> (most reabsorbed; only ~1.5 L lost as urine)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 Test 2 — Q17</div>
+        <div class="sq-text">(i) Why do earthworms have low haemoglobin? How did humans solve this? (ii) What is partial double circulation in frogs? (iii) Why are parabronchi more efficient than alveoli?</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-15')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-15">
+          <div class="sa-label">Model Answer</div>
+          <p class="content-p"><strong>(i) Earthworms:</strong> Haemoglobin is dissolved in blood plasma → if concentration too high → raises osmotic pressure → sucks water out of surrounding cells. <em>Humans solved this</em> by putting haemoglobin inside red blood cells → can have very high concentrations without osmotic problems.</p>
+          <p class="content-p"><strong>(ii) Partial double circulation (frogs):</strong> Frog heart has 2 atria but only 1 ventricle → oxygenated and deoxygenated blood mix in the single ventricle → not enough O₂ delivered to tissues → low metabolic rate → makes frogs ectotherms.</p>
+          <p class="content-p"><strong>(iii) Parabronchi more efficient:</strong> Their capillaries run counter-current (opposite direction) to the air flow → creates bigger concentration gradient → more efficient O₂ uptake than the tidal flow of alveoli.</p>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 Test 2 — Q18</div>
+        <div class="sq-text">Heart diagram: (i) Order of pulmonary + systemic circulation (ii) Label 4 valves (iii) Where is blood pressure maximum? (iv) Where is pacemaker?</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-16')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-16">
+          <div class="sa-label">Model Answer</div>
+          <p class="content-p"><strong>(i)</strong> Vena cava → Right atrium → Right ventricle → Pulmonary artery → Lungs → Pulmonary vein → Left atrium → Left ventricle → Aorta → Body</p>
+          <p class="content-p"><strong>(ii) Valves:</strong> A = Pulmonary valve | B = Tricuspid valve | C = Bicuspid (Mitral) valve | D = Aortic valve</p>
+          <p class="content-p"><strong>(iii) Max blood pressure:</strong> Aorta</p>
+          <p class="content-p"><strong>(iv) Pacemaker location:</strong> Right Atrium (SA node)</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FILL IN THE BLANK SB -->
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fef3c7">📋</div><h2>Fill in the Blank / Match Questions</h2></div>
+    <div class="card-body">
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 — Q29 (Fill in blanks)</div>
+        <div class="sq-text">Fill in the blanks with one or two words only.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-17')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-17">
+          <div class="sa-label">Answers</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Statement</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>a. In annelids, the coelom provides an efficient ___ skeleton</td><td><strong>Hydrostatic</strong></td></tr>
+                <tr><td>b. Leech saliva contains ___ which keeps blood flowing</td><td><strong>Hirudin / Anticoagulant</strong></td></tr>
+                <tr><td>c. In Cnidaria, cell containing stinging organelle is called ___</td><td><strong>Cnidocyte</strong></td></tr>
+                <tr><td>d. In terrestrial arthropods, excretion through ___</td><td><strong>Malpighian tubules</strong></td></tr>
+                <tr><td>e. Phylum where adult = radial symmetry but larva = bilateral</td><td><strong>Echinodermata</strong></td></tr>
+                <tr><td>f. Major human roundworm endoparasites are ___ and ___</td><td><strong>Ascaris and Trichinella</strong></td></tr>
+                <tr><td>g. Gastropods with no shells are called ___</td><td><strong>Nudibranchs</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 — Q32 (Match from box)</div>
+        <div class="sq-text">Match the description to the correct term from the box.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-18')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-18">
+          <div class="sa-label">Answers</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Description</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Insect metamorphosis</td><td><strong>Ecdysis</strong></td></tr>
+                <tr><td>2</td><td>Mainly responsible for photosynthesis</td><td><strong>Palisade mesophyll</strong></td></tr>
+                <tr><td>3</td><td>Attach to other plants but get no nutrients from host</td><td><strong>Epiphytes</strong></td></tr>
+                <tr><td>4</td><td>Consists of 4 cells and a pair of sacs</td><td><strong>Pollen grains</strong></td></tr>
+                <tr><td>5</td><td>Water and solutes move through the cytoplasm</td><td><strong>Symplast</strong></td></tr>
+                <tr><td>6</td><td>One type of spore (same size) that develops into gametophyte</td><td><strong>Homosporous</strong></td></tr>
+                <tr><td>7</td><td>Does not have a sporophyte generation</td><td><strong>Chara</strong></td></tr>
+                <tr><td>8</td><td>Sporangia in tough coat to prevent dehydration</td><td><strong>Sporopollenin</strong></td></tr>
+                <tr><td>9</td><td>Chemicals protecting plants from UV light damage</td><td><strong>Flavonoids</strong></td></tr>
+                <tr><td>10</td><td>Aerial roots in mangrove trees</td><td><strong>Pneumatophores</strong></td></tr>
+                <tr><td>11</td><td>Dead cells at maturity due to lignification</td><td><strong>Sclerenchyma</strong></td></tr>
+                <tr><td>12</td><td>Conduct water more efficiently (larger lumen + perforation plates)</td><td><strong>Vessels</strong></td></tr>
+                <tr><td>13</td><td>Group of flowers on the same stalk</td><td><strong>Inflorescence</strong></td></tr>
+                <tr><td>14</td><td>Flowers with stigma projecting above the stamens</td><td><strong>Pin</strong></td></tr>
+                <tr><td>15</td><td>Convert organic nitrogen into ammonium ions</td><td><strong>Ammonifying bacteria</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 Test 2 — Q16 (Match from box)</div>
+        <div class="sq-text">Select the correct answer for each description.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-19')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-19">
+          <div class="sa-label">Answers</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Description</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>Aid in digestion and absorption of fats</td><td><strong>Bile salts</strong></td></tr>
+                <tr><td>Neutralize stomach acidity</td><td><strong>Bicarbonates</strong></td></tr>
+                <tr><td>Earthworm structure secreting carbonic anhydrase to fix CO₂</td><td><strong>Calciferous glands</strong></td></tr>
+                <tr><td>Valve that prevents vomiting</td><td><strong>Oesophageal (valve)</strong></td></tr>
+                <tr><td>Saliva wets food so it sticks together</td><td><strong>Bolus</strong></td></tr>
+                <tr><td>Partially digested food in stomach</td><td><strong>Chyme</strong></td></tr>
+                <tr><td>Enzyme that breaks down starch in mouth</td><td><strong>Amylase</strong></td></tr>
+                <tr><td>Enzyme that breaks polypeptides into dipeptides in duodenum</td><td><strong>Trypsin</strong></td></tr>
+                <tr><td>Nutrients absorbed in ileum by Na⁺ co-transport</td><td><strong>Glucose</strong></td></tr>
+                <tr><td>Canines in herbivores replaced by a gap in teeth</td><td><strong>Diastema</strong></td></tr>
+                <tr><td>Marine filter feeders</td><td><strong>Lancelets</strong></td></tr>
+                <tr><td>Transmit impulses throughout the ventricles</td><td><strong>Atrio-ventricular bundles</strong></td></tr>
+                <tr><td>Hormone produced when angry/excited/frightened</td><td><strong>Epinephrine</strong></td></tr>
+                <tr><td>Protects embryo from mechanical shock + hydration</td><td><strong>Amnion</strong></td></tr>
+                <tr><td>Facilitates O₂/CO₂ exchange between embryo and environment</td><td><strong>Chorion</strong></td></tr>
+                <tr><td>Fish with no lower jaw</td><td><strong>Lamprey</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Fall 2019 — Q28 (Arrange steps)</div>
+        <div class="sq-text">Arrange in correct order (1-8) the steps of how guard cells open.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-20')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-20">
+          <div class="sa-label">Correct Order</div>
+          <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div>Blue light at dawn sends signal to blue light receptors on guard cells</div></div>
+            <div class="step-item"><div class="step-num">2</div><div>Blue light receptors signal H⁺-ATPases → pump H⁺ OUT of guard cells into subsidiary cells</div></div>
+            <div class="step-item"><div class="step-num">3</div><div>Loss of positive charge → negative charge builds inside guard cells</div></div>
+            <div class="step-item"><div class="step-num">4</div><div>K⁺ ions diffuse INTO guard cells → high osmotic potential inside</div></div>
+            <div class="step-item"><div class="step-num">5</div><div>Water moves by osmosis into guard cells → cells become turgid</div></div>
+            <div class="step-item"><div class="step-num">6</div><div>Accumulation of water presses on cell walls → cellulose microfibrils expand</div></div>
+            <div class="step-item"><div class="step-num">7</div><div>Guard cells bend apart → stomata open</div></div>
+            <div class="step-item"><div class="step-num">8</div><div>CO₂ diffuses in → photosynthesis begins</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ECOLOGY + NERVOUS SB -->
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#ede9fe">🧠</div><h2>Nervous System & Ecology — Section B</h2></div>
+    <div class="card-body">
+
+      <div class="sectb-q">
+        <div class="sq-label">Final Exam Spring 2015 — Q87</div>
+        <div class="sq-text">Explain how a resting potential of -70mV is produced in a neuron.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-21')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-21">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Na⁺/K⁺ pumps</strong>: pump 3 Na⁺ OUT and 2 K⁺ IN per cycle → more positive ions outside the cell</li>
+            <li><strong>K⁺ leak channels</strong>: K⁺ that was pumped in diffuses back out through leak channels (down its concentration gradient)</li>
+            <li>K⁺ continues to escape until the negative charge inside (-70mV) is strong enough to pull K⁺ back in — equilibrium reached</li>
+            <li>Result: inside = -70mV (negative); outside = positive; Na⁺ mainly outside, K⁺ mainly inside</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Final Exam Spring 2015 — Q86</div>
+        <div class="sq-text">Explain 5 effects of epinephrine on the body.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-22')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-22">
+          <div class="sa-label">Model Answer — any 5:</div>
+          <ul class="content-list">
+            <li>Increases <strong>heart rate</strong> (SA node stimulation)</li>
+            <li>Increases <strong>blood glucose</strong> (glycogen → glucose in liver)</li>
+            <li><strong>Dilates airways</strong> (bronchodilation) → more O₂ intake</li>
+            <li>Increases <strong>blood flow to muscles</strong> (vasoconstriction in gut, vasodilation in muscles)</li>
+            <li>Increases <strong>metabolic rate</strong></li>
+            <li><strong>Dilates pupils</strong></li>
+            <li>Reduces blood flow to digestive system</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Final Exam Spring 2015 — Q88</div>
+        <div class="sq-text">Explain 3 factors that affect blood pressure.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-23')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-23">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li><strong>Distance from heart</strong>: friction increases with distance → pressure drops from aorta (120mmHg) to capillaries (very low)</li>
+            <li><strong>Effect of gravity</strong>: blood going up (to brain) has lower pressure; blood going down (to legs) has higher pressure — veins in legs have valves to prevent backflow</li>
+            <li><strong>Arterial vasoconstriction</strong>: smooth muscle in arterial walls contracts → reduces diameter → increases resistance → blood pressure rises (e.g., during exercise or stress)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Final Exam Spring 2015 — Q85</div>
+        <div class="sq-text">Explain how habitat edge-effects can reduce diversity.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-24')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-24">
+          <div class="sa-label">Model Answer</div>
+          <ul class="content-list">
+            <li>Edge = boundary between 2 different habitats (e.g., forest edge and farmland)</li>
+            <li>Edge habitat has conditions from BOTH habitats — suitable for generalist species</li>
+            <li>Generalist species invade and <strong>outcompete specialist species</strong> of each habitat</li>
+            <li>Specialist species (which need the interior of each habitat) <strong>lose habitat</strong> as edge expands</li>
+            <li>Net result: <strong>diversity decreases</strong> — generalists dominate, specialists decline</li>
+            <li>Habitat fragmentation increases total edge → more edge effects → less diversity overall</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sectb-q">
+        <div class="sq-label">Final Exam Spring 2015 — Q89</div>
+        <div class="sq-text">Explain 5 factors that make the Echinoderm a PRIMITIVE phylum.</div>
+        <button class="reveal-btn" onclick="toggleAns('ans-25')">👁 Show Answer</button>
+<div class="sectb-a" id="ans-25">
+          <div class="sa-label">Model Answer — any 5:</div>
+          <ul class="content-list">
+            <li><strong>No brain</strong> — only a simple nerve ring (no centralised control)</li>
+            <li><strong>Radial symmetry</strong> (adult) — associated with sessile ancestors; not associated with active movement</li>
+            <li><strong>No respiratory system</strong> — gas exchange by diffusion through skin and tube feet</li>
+            <li><strong>No circulatory system</strong> — rely on water vascular system (coelomic fluid)</li>
+            <li><strong>No excretory organs</strong> — waste excreted by diffusion</li>
+            <li><strong>Simple nervous system</strong> — nerve net with no ganglia</li>
+            <li><strong>Water vascular system</strong> — primitive hydraulic system for movement</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =================== FLASHCARDS =================== -->
+<div class="section" id="flashcards">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fce7f3">🃏</div><h2>Flashcard Study System</h2></div>
+    <div class="card-body">
+      <p class="content-p" style="color:var(--muted);margin-bottom:16px">Click any card to flip and reveal the answer.</p>
+      <div class="fc-tab-nav" id="fc-tabs"></div>
+      <div id="fc-contents"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== QUIZ =================== -->
+<div class="section" id="quiz">
+  <div class="card">
+    <div class="card-header"><div class="card-icon" style="background:#fee2e2">📝</div><h2>Full Exam Simulator — 98 Questions</h2></div>
+    <div class="card-body">
+      <div class="quiz-header">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:700">BIOL 2102 Exam Simulator</span>
+          <span id="quiz-score-display">⭐ 0 / 98</span>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress" style="width:0%"></div></div>
+        <div style="font-size:.8rem;opacity:.8;margin-top:4px" id="quiz-progress-text">Q1 of 80</div>
+      </div>
+      <div id="quiz-container"></div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="score-circle"><span id="final-score">0/80</span><span>Score</span></div>
+        <h2 id="final-msg" style="margin-bottom:12px"></h2>
+        <p style="color:var(--muted);margin-bottom:20px">Review your weak areas in the topic sections above.</p>
+        <button class="quiz-btn" onclick="restartQuiz()">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ============ NAVIGATION ============
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['home','plants','plantanatomy','planttransport','animals','digestion','circulation','respiration','excretion','nervous','homeostasis','ecology','sectionb','flashcards','quiz'];
+  document.querySelectorAll('.nav-btn')[idx.indexOf(id)].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  const btn = el.previousElementSibling;
+  const isOpen = el.classList.contains('open');
+  el.classList.toggle('open');
+  btn.textContent = isOpen ? '👁 Show Answer' : '🙈 Hide Answer';
+  // Force tables to render correctly after reveal
+  if (!isOpen) {
+    el.querySelectorAll('table').forEach(t => {
+      t.style.display = 'table';
+      t.parentElement.style.display = 'block';
+    });
+  }
+}
+function toggleAcc(h) {
+  const body = h.nextElementSibling;
+  const arrow = h.querySelector('.accordion-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+window.addEventListener('scroll', () => { document.getElementById('btt').style.display = window.scrollY > 300 ? 'block' : 'none'; });
+
+// ============ MINI QUIZ ============
+function pickMini(opt, choiceIdx) {
+  const q = opt.closest('.mini-q');
+  if (q.classList.contains('answered')) return;
+  q.classList.add('answered');
+  const correct = parseInt(q.dataset.correct);
+  q.querySelectorAll('.mini-opt').forEach((o,i) => {
+    if (i === correct) o.classList.add('correct');
+    else if (i === choiceIdx && i !== correct) o.classList.add('wrong');
+  });
+  const exp = q.querySelector('.mini-exp');
+  if (exp) exp.style.display = 'block';
+}
+
+// ============ FLASHCARD DATA ============
+const flashcardData = {
+  'Plants': [
+    {q:'What is a phragmoplast?', a:'A structure at cell division in plants and Charophycea — aligned cytoskeleton and vesicles that form the cell plate between daughter cells.'},
+    {q:'What is sporopollenin?', a:'A tough material coating spores and pollen grains. Resists dehydration — essential for land plant survival.'},
+    {q:'What is the difference between archegonia and antheridia?', a:'Archegonia = female organs producing eggs. Antheridia = male organs producing sperm.'},
+    {q:'Double fertilisation in angiosperms:', a:'1st sperm + egg = zygote (embryo). 2nd sperm + 2 polar nuclei = endosperm (food for embryo).'},
+    {q:'Rhizoids vs true roots:', a:'Rhizoids = chain of identical cells; only for attachment NOT absorption. True roots have different tissue types and absorb water.'},
+    {q:'What does the scutellum do in a monocot seed?', a:'It is the cotyledon — very thin, absorbs food from endosperm for the embryo. Does NOT store food itself.'},
+    {q:'What is apical dominance?', a:'The terminal bud produces auxin which inhibits axillary buds from growing — plant grows up rather than branching.'},
+    {q:'Epiphytes are plants that:', a:'Live on branches of trees but are still photosynthetic. Roots rely on rainwater (not soil). Found mainly in rainforests.'},
+    {q:'What are flavonoids?', a:'Chemicals in plants that protect against UV light damage (stronger on land than underwater).'},
+    {q:'Pin vs Thrum flowers:', a:'Two flower types (stigma above stamens = pin; stamens above stigma = thrum). Prevents self-pollination.'},
+  ],
+  'Plant Anatomy': [
+    {q:'Suberin is found in:', a:'The Endodermis (Casparian strip). Forces water to pass through cell membrane, allowing selective mineral uptake.'},
+    {q:'What are lenticels?', a:'Pores in the bark of trees that allow gas exchange (CO₂ out, O₂ in). Main site of gas exchange in tall trees.'},
+    {q:'Primary vs Secondary growth:', a:'Primary = apical meristems → plant grows longer. Secondary = lateral meristems (vascular + cork cambium) → plant grows wider.'},
+    {q:'What is the palisade mesophyll?', a:'Upper leaf cells, tightly packed, specialised for photosynthesis. Carry out most photosynthesis.'},
+    {q:'Spongy mesophyll function:', a:'Lower leaf cells, loosely packed, allow air circulation. Responsible for gas exchange (CO₂ in/out).'},
+    {q:'Xylem vessel features vs tracheids:', a:'Vessels: larger lumen + perforation plates = more efficient water transport. Tracheids: smaller, no perforation plates.'},
+    {q:'Companion cells in phloem:', a:'Maintain sieve tube cells (which have no nucleus). Perform cellular functions for the sieve tubes.'},
+    {q:'Sclerenchyma vs Collenchyma:', a:'Sclerenchyma: dead, lignin walls, rigid support (fibres). Collenchyma: living, uneven thick walls, flexible support.'},
+    {q:'What are trichomes?', a:'Epidermal hairs on leaves/stems. Protect against herbivores, reduce water loss, shade UV. Secrete deterrent chemicals.'},
+    {q:'Annual rings in wood:', a:'Spring/summer wood = thin walls, large lumen (light ring). Autumn/winter = thick walls, small lumen (dark ring). Count rings = tree age.'},
+  ],
+  'Animals': [
+    {q:'Cnidocyte vs Nematocyst:', a:'Cnidocyte = cell containing the stinging organelle. Nematocyst = the stinging organelle itself (used to kill prey).'},
+    {q:'What makes sponges most primitive?', a:'No mesoderm → no tissues or organs. Filter feed using choanocytes. No respiratory or circulatory system.'},
+    {q:'Tapeworm: true or false — has a digestive system?', a:'FALSE. Tapeworms have NO digestive system. They absorb food through their skin (tegument). They DO have proglottids, hooks+suckers, and lack a nervous system.'},
+    {q:'Planaria special ability:', a:'Can constrict through the middle and regenerate both halves (regeneration ability).'},
+    {q:'What is a radula?', a:'A feeding organ in gastropod snails (like a rough tongue). Used in feeding to scrape food.'},
+    {q:'Hirudin in leeches:', a:'An anticoagulant in leech saliva that prevents blood clotting, keeping host blood flowing during feeding.'},
+    {q:'Malpighian tubules:', a:'Excretory organs in terrestrial arthropods (insects). Produce uric acid. Equivalent to kidneys.'},
+    {q:'Echinoderm water vascular system filled with:', a:'Coelomic fluid (NOT seawater or blood).'},
+    {q:'4 chordate characteristics:', a:'1) Pharyngeal slits 2) Hollow dorsal nerve cord 3) Notochord 4) Post-anal tail'},
+    {q:'Sharks TMNO function:', a:'Protects against damage from high urea levels in the blood (sharks retain urea for osmoregulation).'},
+    {q:'Monotremes vs Marsupials vs Placentals:', a:'Monotremes = lay eggs (platypus, echidna). Marsupials = born premature, develop in pouch (kangaroo). Placentals = develop fully inside mother.'},
+    {q:'Parabronchi in birds:', a:'Replace alveoli as gas exchange surfaces. Counter-current air flow = more efficient O₂ absorption than alveoli.'},
+  ],
+  'Physiology': [
+    {q:'Bile salts function in fat digestion:', a:'Emulsify fat into small droplets (increase surface area for lipase). Do NOT activate lipase or change pH.'},
+    {q:'Where are chylomicrons formed?', a:'Inside the cells of the ileum. They are triglycerides+phospholipids+cholesterol coated with protein. Enter lymph, not blood directly.'},
+    {q:'SA node:', a:'Sinoatrial node = pacemaker. Located in RIGHT ATRIUM. Initiates each heartbeat.'},
+    {q:'AV valves closed by:', a:'Papillary muscles (via chordae tendineae strings).'},
+    {q:'What % of capillaries are open when resting?', a:'Only 30% (the rest are closed by sphincter muscles = capillary vasoconstriction).'},
+    {q:'Platelet plugs form when:', a:'Platelets come into contact with collagen (exposed when a blood vessel is damaged/broken).'},
+    {q:'Aldosterone action in kidney:', a:'Increases number of Na⁺/K⁺ pumps in distal tubule. Produced when blood Na⁺ is too low or blood pressure is low.'},
+    {q:'ADH (antidiuretic hormone) action:', a:'Makes collecting duct permeable to water → water reabsorbed → concentrated urine produced. Released when dehydrated.'},
+    {q:'Podocytes function:', a:'Form filtration slits in Bowman\'s capsule = ultrafilter. Excludes large molecules (proteins, blood cells) from filtrate.'},
+    {q:'Most carbon dioxide is transported as:', a:'Bicarbonate ions (HCO₃⁻) in the plasma (not attached to haemoglobin, not dissolved CO₂).'},
+  ],
+  'Nervous & Hormones': [
+    {q:'Resting potential is:', a:'-70mV. Inside cell is negative. Caused by Na⁺/K⁺ pumps (3 Na⁺ out, 2 K⁺ in) + K⁺ leak channels.'},
+    {q:'Threshold potential for action potential:', a:'-55mV. When depolarisation reaches this level, all Na⁺ voltage-gated channels open.'},
+    {q:'Cholinesterase function:', a:'Breaks down acetylcholine from receptors, clearing the synapse for the next impulse.'},
+    {q:'Schwann cells function:', a:'Wrap axon in myelin (fat insulator). Provide food and O₂ to axon section they cover.'},
+    {q:'Thyroxine function:', a:'Controls metabolic rate (produced by thyroid gland). Regulated by TSH from anterior pituitary.'},
+    {q:'Epinephrine effects (5):', a:'Increases heart rate, increases blood glucose, dilates airways, increases blood to muscles, reduces blood to gut.'},
+    {q:'Negative vs Positive feedback:', a:'Negative: response opposes change (blood glucose regulation = negative). Positive: amplifies change (uterine contractions = positive).'},
+    {q:'Angiotensin action:', a:'Increases vasoconstriction of arteries (raises blood pressure). Produced when blood pressure drops.'},
+    {q:'Insulin function:', a:'Required for cells to take up glucose (almost all cells have insulin receptors). Produced by β cells of pancreas.'},
+    {q:'Type 2 diabetes:', a:'Cells become resistant to insulin. Blood glucose stays high. Managed by diet and exercise (insulin-independent type).'},
+  ],
+  'Ecology': [
+    {q:'Niche definition:', a:'The full role/position of a species in the community — includes what it eats, when/where it feeds, predators, nesting, etc.'},
+    {q:'Competitive exclusion principle:', a:'Only ONE species can occupy a given niche in a habitat at a time. Two species cannot share an identical niche.'},
+    {q:'Type 1 survivorship curve:', a:'Most mortality occurs in old age. Found in humans and large mammals.'},
+    {q:'Population overshoot cause:', a:'Very short generation period — population grows so fast it overshoots the carrying capacity before resources decline.'},
+    {q:'Keystone species:', a:'A species that has a disproportionately large effect on biodiversity, out of proportion to its abundance.'},
+    {q:'Buffer zones around reserves:', a:'Allow non-destructive human activities (farming, tourism). Help reduce edge effects and connect habitat fragments.'},
+    {q:'Uniform distribution caused by:', a:'Territorial behaviour — individuals space out evenly to defend their territory.'},
+    {q:'Sahara desert has low diversity because:', a:'Very few different microhabitats (not just because it\'s hot). Few microhabitats = fewer ecological niches.'},
+  ],
+  'Respiration & Homeostasis': [
+    {q:'Tidal volume vs vital capacity:', a:'Tidal volume = air inspired/expired in normal breath (~0.5L). Vital capacity = maximum air after maximal inhalation (~4.5L).'},
+    {q:'Residual volume function:', a:'Air remaining after maximal expiration. Prevents alveoli from collapsing together (sticking). Allows continuous CO₂ exchange even during expiration.'},
+    {q:'Frog respiration — key difference from humans:', a:'Frogs use POSITIVE pressure (pump air in). Humans use NEGATIVE pressure (suck air in). Frogs also get ~40% O₂ through moist skin.'},
+    {q:'Parabronchi vs alveoli:', a:'Parabronchi: counter-current blood flow = bigger gradient = more efficient. Alveoli: tidal flow = less efficient. Birds use parabronchi; mammals use alveoli.'},
+    {q:'Endotherm vs ectotherm heat source:', a:'Endotherm = produce heat INTERNALLY (muscle + metabolism). Ectotherm = gain heat from SUN (external). Difference is SOURCE of heat, not necessarily constancy.'},
+    {q:'Blood clotting cascade:', a:'Platelet contacts collagen → platelet plug forms → thrombokinase released → prothrombin → thrombin → fibrinogen → fibrin mesh = clot.'},
+    {q:'4 membranes of amniotic egg:', a:'Amnion (shock absorber), Yolk sac (food), Allantois (waste), Chorion (gas exchange). Plus external shell (waterproof protection).'},
+    {q:'Thrombokinase vs thrombin:', a:'Thrombokinase = released by platelets, initiates cascade. Thrombin = converted from prothrombin by thrombokinase, then converts fibrinogen → fibrin.'},
+    {q:'Negative feedback examples:', a:'Blood glucose regulation (insulin), body temperature control, blood pressure. Positive feedback: uterine contractions, blood clotting amplification, lactation.'},
+    {q:'Metabolic rate formula/meaning:', a:'Rate at which ATP is used up by biochemical processes. High MR = rapid responses, fast movement. Endotherms have constant high MR. 1 glucose: aerobic=36-38 ATP, anaerobic=2 ATP.'},
+  ]
+};
+
+function buildFlashcards() {
+  const tabNav = document.getElementById('fc-tabs');
+  const contents = document.getElementById('fc-contents');
+  let first = true;
+  Object.entries(flashcardData).forEach(([topic, cards]) => {
+    const btn = document.createElement('button');
+    btn.className = 'fc-tab-btn' + (first ? ' active' : '');
+    btn.textContent = topic;
+    btn.onclick = () => {
+      document.querySelectorAll('.fc-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.fc-tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('fc-' + topic).classList.add('active');
+    };
+    tabNav.appendChild(btn);
+    const div = document.createElement('div');
+    div.id = 'fc-' + topic;
+    div.className = 'fc-tab-content' + (first ? ' active' : '');
+    div.innerHTML = '<div class="flashcard-grid">' + cards.map(c => `
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">❓ ${c.q}<div class="flashcard-hint">Click to reveal</div></div>
+          <div class="flashcard-back">✅ ${c.a}</div>
+        </div>
+      </div>`).join('') + '</div>';
+    contents.appendChild(div);
+    first = false;
+  });
+}
+
+// ============ QUIZ DATA ============
+const quizQuestions = [
+  // PLANTS
+  {cat:'Plant Evolution',q:'Bryophytes do not have true roots. What do they use to anchor themselves to the ground?',opts:['Cuticles','Antheridia','Rhizoids','Spores','Archegonia'],ans:2,exp:'Rhizoids are chains of identical cells used only for attachment, not water absorption.'},
+  {cat:'Plant Evolution',q:'Vascular plants with spores borne in sporangia on the underside of leaves are characteristic of which plant group?',opts:['Mosses','Ferns','Conifers','Flowering plants','Golden algae'],ans:1,exp:'Ferns have sori (groups of sporangia) on the underside of their leaves.'},
+  {cat:'Plant Evolution',q:'Double fertilization in angiosperms is fusion of:',opts:['One sperm with egg + other with synergids','One sperm with synergids + other with polar nuclei','One sperm with two eggs','One sperm with egg + other with two polar nuclei','One sperm with egg + other with antipodal nuclei'],ans:3,exp:'Double fertilisation: 1st sperm + egg = zygote; 2nd sperm + 2 polar nuclei = endosperm.'},
+  {cat:'Plant Evolution',q:'Fruits are NOT formed in gymnosperms because:',opts:['Fertilization is absent','Pollination is absent','Seeds are not formed','Ovary is absent','Ovule is absent'],ans:3,exp:'Gymnosperms have naked seeds — no ovary present to develop into a fruit.'},
+  {cat:'Plant Evolution',q:'Which of the following is NOT a specialized leaf?',opts:['Tendrils','Aloe','Cacti','Bracts','Strawberries'],ans:4,exp:'Strawberries grow on stolons (modified stems), not modified leaves.'},
+  {cat:'Plant Evolution',q:'All of the following are involved in pollination or fertilization EXCEPT:',opts:['Stigma','Anther','Sepal','Carpel','Style'],ans:2,exp:'Sepals protect the flower bud but are NOT involved in pollination or fertilisation.'},
+  {cat:'Plant Evolution',q:'At cell division, both plants and Charophycea have a structure "X" — this is:',opts:['A peroxisome','An archegonium','A phragmoplast','The Golgi apparatus','The endoplasmic reticulum'],ans:2,exp:'A phragmoplast is aligned cytoskeleton + vesicles that form the cell plate at division — shared only by plants and Charophycea.'},
+  {cat:'Plant Evolution',q:'In mosses, the sporophyte:',opts:['Is the moss plant itself','Is a parasitic stage','Is independent but small','Produces the antheridia','Has roots but no leaves'],ans:1,exp:'The moss sporophyte is parasitic — it gets all food and support from the gametophyte (the green plant).'},
+  {cat:'Plant Evolution',q:'Which hormone induces apical dominance in plants?',opts:['Cytokinin','Ethylene','Abscisic acid','Gibberellin','Auxin'],ans:4,exp:'Auxin produced by the terminal bud inhibits lateral bud growth = apical dominance.'},
+  {cat:'Plant Evolution',q:'The diagram shows epigeal germination (cotyledons emerge from soil). This type of germination occurs in:',opts:['Rice','Wheat','Maize','Grasses','Beans'],ans:4,exp:'Beans show epigeal germination where cotyledons are pulled above the soil. Monocots (rice, wheat, maize, grasses) show hypogeal germination.'},
+  // PLANT ANATOMY
+  {cat:'Plant Anatomy',q:'The ground tissue cell type surrounded by lignin making cell walls thick and tough is:',opts:['Annular collenchyma','Angular collenchyma','Palisade parenchyma','Sclerenchyma','Chlorenchyma'],ans:3,exp:'Sclerenchyma cells have thick lignin-impregnated walls. They are dead at maturity and provide rigid support.'},
+  {cat:'Plant Anatomy',q:'In a longitudinal root section from tip upward, the zones are in order:',opts:['Root cap→cell division→cell elongation→cell maturation','Cell division→root cap→elongation→maturation','Root cap→cell division→maturation→elongation','Cell division→elongation→maturation→root cap','Maturation→elongation→division→root cap'],ans:0,exp:'From tip upward: Root cap (protection) → Cell division (meristem) → Elongation (growth) → Maturation (functional cells).'},
+  {cat:'Plant Anatomy',q:'In the root, suberin is found in the cell walls of:',opts:['Xylem vessels','Endodermis','Pericycle','Cortex','Epidermis'],ans:1,exp:'Suberin forms the Casparian strip in the endodermis, forcing water through cell membranes rather than freely through cell walls.'},
+  {cat:'Plant Anatomy',q:'Bulbs, stolons and tubers are examples of modified:',opts:['Roots','Internodes','Leaves','Stems','Vegetables'],ans:3,exp:'Bulbs (onions), stolons (strawberry), tubers (potato) are all modified STEMS used for food storage or asexual reproduction.'},
+  {cat:'Plant Anatomy',q:'Growth that results in an increase in the diameter of a plant is:',opts:['Horizontal growth','Longitudinal growth','Primary growth','Secondary growth','Radial growth'],ans:3,exp:'Secondary growth (via vascular cambium and cork cambium) increases the diameter/girth of perennial plants.'},
+  {cat:'Plant Anatomy',q:'Dividing cells are found in all of the following EXCEPT:',opts:['Apical meristems','Lateral meristems','Vascular cambium','Cork cambium','Fibre cells'],ans:4,exp:'Fibre cells are sclerenchyma — dead at maturity due to lignification. They do NOT divide.'},
+  {cat:'Plant Anatomy',q:'Most gas exchange in tall trees occurs through:',opts:['Stomata','Lenticels','Cuticle','Bark','Roots'],ans:1,exp:'Lenticels are pores in the bark of trees that allow gas exchange. Stomata are on leaves and less important for tall tree trunks.'},
+  {cat:'Plant Anatomy',q:'Special epidermal outgrowths that secrete substances to deter herbivores are:',opts:['Guard cells','Plasmodesmata','Stomata','Sclereids','Trichomes'],ans:4,exp:'Trichomes (epidermal hairs) can secrete sticky or toxic chemicals to deter insect herbivores.'},
+  {cat:'Plant Anatomy',q:'In mangrove roots, pneumatophores have the function of:',opts:['Respiration','Protecting from seawater','Supporting the tree','Excreting excess salt','Storing fresh water'],ans:0,exp:'Pneumatophores are aerial roots that project above water to collect oxygen for underwater roots that would otherwise suffocate.'},
+  {cat:'Plant Anatomy',q:'Ectomycorrhizae are mainly found:',opts:['As free-living fungi','In coniferous and dicot trees','In ferns','In grasses','In the Leguminosae'],ans:1,exp:'Ectomycorrhizae form dense hyphal sheaths around roots of conifer and eudicot trees. Root hairs are lost in the infected roots.'},
+  // TRANSPORT & NUTRITION
+  {cat:'Transport & Nutrition',q:'The transpiration pull in plants is aided by all of the following EXCEPT:',opts:['Adhesion forces','Cohesion forces','Capillary action','Relative humidity','Surface tension in the leaf'],ans:3,exp:'High relative humidity REDUCES transpiration (less water vapour gradient to drive evaporation). All others help pull water up.'},
+  {cat:'Transport & Nutrition',q:'In the root, which pathway moves water through the cytoplasm?',opts:['Apoplast','Symplast','Tonoplast','Transcellular','Intercellular'],ans:1,exp:'Symplast = water moves through the cytoplasm (cytosol), connected between cells via plasmodesmata.'},
+  {cat:'Transport & Nutrition',q:'When a root is infected with ectomycorrhizae:',opts:['The root dies','The root gets extra sugar','The root hairs die','Fungi penetrate inside cells','The root stops growing'],ans:2,exp:'Ectomycorrhizae replace root hairs — the dense fungal hyphae form a much larger absorbing surface, so root hairs become unnecessary and die.'},
+  {cat:'Transport & Nutrition',q:'The main function of leghemoglobin in root nodules is to:',opts:['Generate ATP for N₂ fixation','Promote O₂ availability to nodules','Generate H⁺ for ammonia formation','Remove O₂ from nodules','Provide ammonia in soil'],ans:3,exp:'Leghemoglobin scavenges (removes) O₂ from root nodules because the nitrogen-fixing bacteroids require anaerobic conditions.'},
+  {cat:'Transport & Nutrition',q:'Most plants obtain nitrogen from the soil in the form of:',opts:['Nitric acid','Free nitrogen gas','Nitrates','Nitrogen oxide','Ammonia'],ans:2,exp:'Plants absorb nitrates (NO₃⁻) from soil via root hairs. N₂ gas cannot be used directly without bacterial nitrogen fixation.'},
+  {cat:'Transport & Nutrition',q:'Ammonifying bacteria get nitrogen from:',opts:['Ammonia in the air','Nitrogen gas','Rocks','Dissolved in water','Dead plants'],ans:4,exp:'Ammonifying bacteria break down proteins in dead plant and animal matter into ammonia (NH₃).'},
+  // ANIMALS
+  {cat:'Animal Diversity',q:'In an Echinoderm, the water vascular system is filled with:',opts:['Blood','Freshwater','Seawater','Soluble proteins','Coelomic fluid'],ans:4,exp:'The water vascular system in echinoderms is filled with coelomic fluid (the fluid of the body cavity), not seawater.'},
+  {cat:'Animal Diversity',q:'In Cnidaria, nematocysts have the function of:',opts:['Reproduction','Storing food','Killing/capturing prey','Digesting food','Forming skeleton'],ans:2,exp:'Nematocysts are stinging cells used to capture and kill prey. Digestion occurs separately in the gastrovascular cavity.'},
+  {cat:'Animal Diversity',q:'Which of the following is NOT true about tapeworms?',opts:['Lacks nervous system','Has proglottids with reproductive systems','Has hooks and suckers on scolex','Infects humans as primary host and cows as secondary','Has a well-developed digestive system'],ans:4,exp:'Tapeworms have NO digestive system — they absorb digested food directly through their body wall from the host gut.'},
+  {cat:'Animal Diversity',q:'Which animal can constrict through the middle and regenerate both halves?',opts:['Planaria','Blood fluke','Liver fluke','Leech','Trichinella'],ans:0,exp:'Planaria (free-living flatworm/Turbellaria) has remarkable regenerative ability and can regenerate from either half.'},
+  {cat:'Animal Diversity',q:'Which statement is NOT true about sponges?',opts:['They have spicules','Spongocoel lined with choanocytes','They are hermaphrodites','Closely related to choanoflagellates','Have well-developed respiratory and circulatory system'],ans:4,exp:'Sponges have NO respiratory or circulatory system. Gas exchange occurs by simple diffusion.'},
+  {cat:'Animal Diversity',q:'An animal that is diploblastic has __ tissue layers, whereas triploblastic has __ layers:',opts:['2 (ectoderm+mesoderm); 3 (ectoderm+mesoderm+endoderm)','2 (ectoderm+mesoderm); 3 (ectoderm+mesoderm+ectoderm)','2 (endoderm+mesoderm); 3 (ectoderm+mesoderm+endoderm)','2 (endoderm+ectoderm); 3 (ectoderm+mesoderm+endoderm)','2 (endoderm+mesoderm); 3 (ectoderm+mesoderm+ectoderm)'],ans:3,exp:'Diploblastic: 2 layers — endoderm + ectoderm (no mesoderm). Triploblastic: 3 layers — ectoderm + mesoderm + endoderm.'},
+  {cat:'Animal Diversity',q:'Radial symmetry is usually exhibited in animals that are:',opts:['Have one alimentary canal opening','Live in water','Have ciliary feeding','Sessile (attached to substratum)','Have tentacles'],ans:3,exp:'Sessile animals benefit from radial symmetry to detect and capture food approaching from any direction.'},
+  {cat:'Animal Diversity',q:'Which animals in phylum Mollusca are NOT hermaphrodites?',opts:['Snails','Chitons','Bivalves','Squids','Octopus'],ans:3,exp:'Squids (Cephalopoda) have separate sexes. Snails are hermaphrodites. Chitons and bivalves are generally dioecious but not hermaphrodites.'},
+  {cat:'Animal Diversity',q:'In water, the starfish moves using:',opts:['Hundreds of tube feet via water vascular system','Cilia covering ventral surface','Parapodia on either side of body','The madreporite','Spines'],ans:0,exp:'Echinoderms move using hydraulic tube feet powered by the water vascular system — these can extend, grip, and pull.'},
+  {cat:'Animal Diversity',q:'Sharks differ from bony fish by having:',opts:['A jaw','Two sets of paired fins','A cartilaginous skeleton','A bony skeleton','A lateral line'],ans:2,exp:'Sharks (Chondrichthyes) have a skeleton made entirely of cartilage, not bone. Bony fish have bony skeletons.'},
+  {cat:'Animal Diversity',q:'Which mammals are born premature and develop in an external pouch?',opts:['Platypus','Echidna','African lion','Monkey','Kangaroo'],ans:4,exp:'Kangaroos are marsupials — born at an extremely early stage and complete development in the mother\'s pouch.'},
+  {cat:'Animal Diversity',q:'Monotremes are primitive mammals because they:',opts:['Have a horny bill instead of teeth','Lay eggs','Have no fur','Are not homeotherms','Have a 3-chambered heart'],ans:1,exp:'Monotremes (platypus, echidna) lay eggs — making them the most primitive mammals. All other mammals give birth to live young.'},
+  // DIGESTION
+  {cat:'Digestion',q:'Lipase can only work if bile salts are present because:',opts:['Bile salts activate lipase','Bile salts break fat into small droplets','Bile salts make lipase fat-soluble','Bile salts make pH neutral','Bile salts digest fat into fatty acids'],ans:1,exp:'Bile salts emulsify fat — breaking large fat globules into tiny droplets, hugely increasing the surface area for lipase to work on.'},
+  {cat:'Digestion',q:'Most digestive enzymes are secreted by:',opts:['Spleen','Liver','Duodenum','Pancreas','Ileum'],ans:3,exp:'The pancreas secretes amylase, lipase, trypsin, chymotrypsin and bicarbonates into the duodenum.'},
+  {cat:'Digestion',q:'Chylomicrons are formed:',opts:['In the blood','Inside ileum cells','Among food in ileum','In the duodenum','In the liver'],ans:1,exp:'Chylomicrons are assembled inside the epithelial cells of the ileum from fatty acids, glycerol, cholesterol and protein.'},
+  {cat:'Digestion',q:'The stomach of a ruminant differs from other herbivores in having:',opts:['Symbiotic bacteria','Cells secreting cellulase','Cells secreting amylase','Symbiotic flagellates','Most absorption in stomach'],ans:0,exp:'Ruminants (cows, sheep) have symbiotic bacteria in their rumen that break down cellulose. Termites have flagellates, but ruminants have bacteria.'},
+  {cat:'Digestion',q:'Correct order for fat digestion and absorption (Exam question 4-5-3-2-1):',opts:['Bile→lipase→micelles→chylomicrons→lymph','Lipase→bile→micelles→chylomicrons→blood','Micelles→bile→lipase→chylomicrons→lymph','Chylomicrons→bile→lipase→micelles→blood','Bile→micelles→lipase→chylomicrons→lymph'],ans:0,exp:'4=bile emulsify, 5=lipase digest, 3=micelles form, 2=chylomicrons form in ileum cells, 1=chylomicrons enter lymph.'},
+  {cat:'Digestion',q:'Which is not a correct pairing about ruminant digestion?',opts:['Rumen-symbiotic bacteria break down cellulose','Omasum-cud partially dehydrated','Abomasum-digested by cow\'s own enzymes','Small intestine-digestion and absorption completed','Caecum-final absorption of water and salts'],ans:0,exp:'In ruminants, the rumen contains BACTERIA (not flagellates). Flagellates are found in lower invertebrates like termites.'},
+  // CIRCULATION
+  {cat:'Circulation',q:'Atrioventricular valves are closed by:',opts:['Closing when atria contract','At base of 2 main arteries','Papillary muscles','Have no muscles','Stop blood flowing into veins'],ans:2,exp:'AV valves (bicuspid and tricuspid) are kept closed by the papillary muscles (via chordae tendineae) during ventricular contraction.'},
+  {cat:'Circulation',q:'The veins of the legs move blood back to the heart by:',opts:['Thick layer of muscle','Pulse from the heart','Osmotic pressure changes','Blood pulled by capillary action','Blood sucked upwards during respiration'],ans:4,exp:'During inhalation, negative pressure in the thorax helps suck blood upward in veins. One-way valves in leg veins prevent backflow.'},
+  {cat:'Circulation',q:'Capillary vasoconstriction is due to:',opts:['Closing of semilunar valves','Sphincter muscles','Whenever pressure drops','In every capillary','Only when resting'],ans:1,exp:'Pre-capillary sphincter muscles contract to close capillaries (vasoconstriction). This diverts blood to where it is needed.'},
+  {cat:'Circulation',q:'Platelet plugs occur when:',opts:['Platelets contact collagen','Activation of clotting factors','Platelets damaged by sharp wound edges','Platelets activated by lymphocytes','Platelets contact smooth muscle'],ans:0,exp:'When a blood vessel breaks, collagen (normally hidden in vessel wall) is exposed. Platelets bind to collagen, activating them to form a plug.'},
+  {cat:'Circulation',q:'In an insect, the trachea are used for:',opts:['Pumping air like lungs','Dissolving O₂ into blood','Passing O₂ to tissues','Transporting air around body','Carrying dissolved O₂ around body'],ans:3,exp:'Insect tracheae are tubes that transport air directly to all tissues of the body. Oxygen diffuses from air in the trachea directly into cells.'},
+  {cat:'Circulation',q:'Frogs\' lungs differ from human lungs because they:',opts:['Are surrounded by muscle','Are part of the mouth','Are expanded by sucking air in','Are expanded by muscles on cartilage','Only absorb part of the O₂ needed'],ans:4,exp:'Frog lungs are simple and absorb only part of their oxygen. The rest (~40%) is absorbed through the moist skin (cutaneous respiration).'},
+  {cat:'Circulation',q:'In the lungs of birds, what absorbs oxygen (replaces alveoli)?',opts:['Air sacs absorb O₂','Parabronchi absorb O₂','Parabronchi transport air to alveoli','Air sacs pump air in and out','Air sacs store air disconnected from lungs'],ans:1,exp:'Parabronchi are the gas exchange surfaces in birds. Air sacs pump air continuously through the parabronchi in one direction.'},
+  {cat:'Circulation',q:'Oxygen dissociation is:',opts:['Ionisation of oxygen in water','Occurs in the lungs','Allows oxygen to attach to haemoglobin','Release of oxygen to tissues','Controlled by carbonic anhydrase'],ans:3,exp:'Oxygen dissociation = oxyhaemoglobin releasing O₂ to the tissues. This occurs at tissues, not in the lungs.'},
+  {cat:'Circulation',q:'Frog blood circulation is shown with a pulmocutaneous circuit. This type of circulation is found in:',opts:['Frogs','Reptiles','Birds','Fish','Earthworms'],ans:0,exp:'Frogs have a partial double circulation with a pulmocutaneous circuit (to lungs AND skin) and a systemic circuit.'},
+  // EXCRETION
+  {cat:'Excretion & Osmoregulation',q:'Freshwater animals:',opts:['Are osmoconformers','Constantly lose water','Constantly lose salt','Can also live in sea','Have higher body temperature than marine animals'],ans:2,exp:'Freshwater animals are hypertonic to their environment — they gain water by osmosis and lose salts by diffusion. They must actively absorb salts.'},
+  {cat:'Excretion & Osmoregulation',q:'Ammonia is not excreted by most land animals because:',opts:['Needs large amounts of water to dilute','Too expensive to produce','Needs water in its production unlike other waste','Is too heavy to carry','Only from proteins of aquatic animals'],ans:0,exp:'Ammonia is highly toxic and must be diluted in huge amounts of water. Land animals cannot afford to waste this much water.'},
+  {cat:'Excretion & Osmoregulation',q:'Podocytes in the kidney:',opts:['Transport urea into kidney','Reabsorb salts','Reabsorb glucose','Create very high blood pressure','Form an ultrafilter to exclude large molecules'],ans:4,exp:'Podocytes have filtration slits that form the ultrafilter in Bowman\'s capsule, preventing proteins and blood cells from entering the filtrate.'},
+  {cat:'Excretion & Osmoregulation',q:'The collecting duct in the nephron has water reabsorption controlled by:',opts:['Excess K⁺ being pumped back','Excess NaCl being pumped back','ADH (anti-diuretic hormone)','Aldosterone','Epinephrine'],ans:2,exp:'ADH (from posterior pituitary) makes the collecting duct permeable to water → water reabsorbed → concentrated urine. No ADH = dilute urine.'},
+  {cat:'Excretion & Osmoregulation',q:'This part of the nephron (descending Loop of Henle) reabsorbs:',opts:['Is found in cortex','Water from the urine','Glucose from urine','NaCl from urine','Both water and NaCl'],ans:1,exp:'The descending Loop of Henle has walls permeable to water only. Water is pulled out by osmosis due to the high salt concentration of the medulla.'},
+  {cat:'Excretion & Osmoregulation',q:'Cartilaginous fish (sharks) have TMNO in blood because:',opts:['It is toxic to predators','It is very light and reduces weight','It protects against damage from high urea levels','It replaces NaCl to make blood isosmotic','It binds Ca²⁺ and Mg²⁺'],ans:2,exp:'Sharks retain urea in blood for osmoregulation. TMNO counteracts the destabilising effects of high urea on proteins.'},
+  // NERVOUS
+  {cat:'Nervous & Hormones',q:'The enzyme cholinesterase is used to:',opts:['Manufacture acetylcholine','Release acetylcholine into cleft','Attach acetylcholine to receptors','Break down acetylcholine from receptors','Open Na⁺ channels'],ans:3,exp:'After an impulse, cholinesterase breaks down acetylcholine from receptors, clearing the synapse and stopping the signal.'},
+  {cat:'Nervous & Hormones',q:'Thyroxine is a hormone that:',opts:['Is produced by posterior pituitary','Controls blood Ca²⁺','Controls metabolic rate','Is secreted by hypothalamus','Increases smooth muscle contraction'],ans:2,exp:'Thyroxine from the thyroid gland controls the metabolic rate of the entire body.'},
+  {cat:'Nervous & Hormones',q:'Almost all body cells have insulin receptors because:',opts:['Insulin raises temperature of active cells','Insulin is required for cells to take up glucose','Insulin prevents glucose from damaging cells','Insulin deposits fat inside cells','Insulin controls cell growth'],ans:1,exp:'Insulin is the key that unlocks cell membrane glucose transporters. Without it, cells (especially muscle) cannot take up glucose even when blood glucose is high.'},
+  {cat:'Nervous & Hormones',q:'Which is an example of NEGATIVE feedback?',opts:['Blood clotting after injury','Lactation during nursing','Uterine contractions during labour','Lowering of blood glucose after a meal','Rib cage contractions during inhalation'],ans:3,exp:'Lowering blood glucose after a meal is negative feedback — insulin is released → glucose taken up → blood glucose falls → insulin stops.'},
+  {cat:'Nervous & Hormones',q:'This rise in the action potential (depolarisation) is due to:',opts:['Na⁺ entering through leak channels','K⁺ leak channels closing','Na⁺/K⁺ pumps stopping','Ca²⁺ released into axon','Na⁺ diffusing along axon'],ans:0,exp:'Depolarisation occurs when voltage-gated Na⁺ channels open and Na⁺ floods INTO the axon, making the inside more positive (+20mV).'},
+  {cat:'Nervous & Hormones',q:'Aldosterone acts in the kidney by:',opts:['Changing permeability to water','Changing permeability to NaCl','Increasing co-transport','Increasing number of Na⁺/K⁺ pumps','Increasing Ca²⁺/H⁺ pumps'],ans:3,exp:'Aldosterone increases the number of Na⁺/K⁺ pumps in the distal tubule, reabsorbing more Na⁺ and increasing blood pressure.'},
+  // ECOLOGY
+  {cat:'Ecology',q:'When population has uniform distribution, this results from:',opts:['Poor distribution of seeds','Distribution of microhabitats','Wind dispersal of seeds','Territorial behaviour','Harsh climatic conditions'],ans:3,exp:'Territorial behaviour causes individuals to space themselves out evenly, as each defends its territory from neighbours.'},
+  {cat:'Ecology',q:'A Type 2 survivorship curve:',opts:['Has constant mortality throughout life','Is most common curve type','Is found in invertebrates','Is found in most plants','Has most mortality in old individuals'],ans:0,exp:'Type 2: constant mortality rate at all ages. Type 1: most die old. Type 3: most die young.'},
+  {cat:'Ecology',q:'The Competitive Exclusion Principle states that:',opts:['Only most competitive survive','Competition limits maximum abundance','Intense competition makes individuals smaller','Only one species can occupy a niche in a habitat','Competition results in specialisation'],ans:3,exp:'Competitive exclusion: two species with identical niches cannot coexist — the superior competitor will eventually exclude the other.'},
+  {cat:'Ecology',q:'A keystone species:',opts:['Has major effect on diversity of microhabitat','Is most abundant species','Is always a predator','Is most conspicuous species','Is found in several microhabitats'],ans:0,exp:'A keystone species has a disproportionately large impact on biodiversity relative to its abundance (e.g., sea otters controlling sea urchins).'},
+  {cat:'Ecology',q:'One reason the Sahara desert has low diversity compared with savanna is:',opts:['It occupies small area','It is hot','It has very few different microhabitats','It has big seasonal changes','The habitat existed for short period'],ans:2,exp:'Low number of different microhabitats = fewer ecological niches = fewer species can coexist. Hot AND dry = only generalists survive.'},
+  {cat:'Ecology',q:'Buffer zones around nature reserves:',opts:['Exclude all humans','Allow native tribes only','Allow non-destructive human activities','Do not help habitat fragmentation','Improve habitat of reserve'],ans:2,exp:'Buffer zones allow sustainable human activities (farming, ecotourism) while protecting the core reserve. They also help connect habitats.'},
+  {cat:'Ecology',q:'Population growth overshoot is due to:',opts:['Very short generation period','Very large number of babies','Raising population at low temperature','Sudden reduction in food','Babies not feeding on adult food'],ans:0,exp:'Short generation period means the population grows so fast it overshoots the carrying capacity before negative feedback (food shortage) can slow it down.'},
+  {cat:'Ecology',q:'Ectotherms control body temperature through:',opts:['Lower body temperature than endotherms','Using more energy than endotherms','Only using aerobic respiration','Always having very unstable temperature','Controlling temperature through behaviour'],ans:4,exp:'Ectotherms (reptiles, amphibians) use behaviour to regulate temperature: basking in sun to warm up, seeking shade or burrowing to cool down.'},
+  // RESPIRATION & HOMEOSTASIS
+  {cat:'Respiration & Homeostasis',q:'Which is an example of NEGATIVE feedback?',opts:['Blood clotting after injury','Lactation during nursing','Uterine contractions during labour','Lowering blood glucose after a meal','Rib cage contractions during inhalation'],ans:3,exp:'Lowering blood glucose = negative feedback (insulin released → glucose taken up → blood glucose falls → insulin stops). A, B, C are positive feedback.'},
+  {cat:'Respiration & Homeostasis',q:'When platelets rupture, they release ___ that converts fibrinogen into fibrin:',opts:['Thrombokinase','Prothrombin','Thrombin','Thiamine','Histamine'],ans:0,exp:'Platelets release thrombokinase → converts prothrombin to thrombin → thrombin converts fibrinogen to fibrin (the clot mesh).'},
+  {cat:'Respiration & Homeostasis',q:'Which type of animal maintains a constant internal body temperature?',opts:['Endotherm','Ectotherm','Coelomate','Mesoderm','Poikilotherm'],ans:0,exp:'Endotherms produce heat internally and maintain a constant high body temperature regardless of environment (birds and mammals).'},
+  {cat:'Respiration & Homeostasis',q:'Frogs\' lungs differ from human lungs because they:',opts:['Are surrounded by muscle layer','Are part of the mouth','Are expanded by sucking air','Are expanded by muscles on cartilage','Only absorb part of O₂ needed (rest through skin)'],ans:4,exp:'Frog lungs are primitive and only absorb part of needed oxygen. The rest comes through their moist skin (cutaneous respiration). They also use positive pressure (pump air in).'},
+  {cat:'Respiration & Homeostasis',q:'In bird lungs, which structure absorbs oxygen (replaces alveoli)?',opts:['Air sacs — absorb O₂','Parabronchi — absorb O₂','Parabronchi — transport air to alveoli','Air sacs — pump air in and out','Air sacs — not connected to lungs'],ans:1,exp:'Parabronchi are the gas exchange surfaces in bird lungs. Capillaries run counter-current to air flow → bigger gradient → more efficient O₂ uptake than alveoli.'},
+  {cat:'Respiration & Homeostasis',q:'The tidal volume is:',opts:['Maximum air after maximal inhalation','Air inspired/expired in normal breath','Air left after maximal expiration','Air in bronchi that never reaches lungs','All of the above'],ans:1,exp:'Tidal volume = ~0.5L in a normal resting breath. Vital capacity = ~4.5L (max). Residual volume = air always remaining. Dead space = air in bronchi.'},
+  {cat:'Respiration & Homeostasis',q:'When exhaling at rest, which muscles are active?',opts:['Diaphragm contracts','Intercostals contract','Both diaphragm and intercostals contract','Both relax (passive expiration)','Abdominal muscles contract'],ans:3,exp:'At REST, expiration is passive — diaphragm and intercostals simply relax, reducing thorax volume. They only actively contract during FORCED expiration.'},
+  {cat:'Respiration & Homeostasis',q:'In the amniotic egg, the Amnion has the function of:',opts:['Gas exchange with environment','Holding metabolic waste','Protecting embryo from mechanical shock','Holding food supply','Waterproofing the egg'],ans:2,exp:'Amnion surrounds the embryo with shock-absorbing liquid, protecting it from mechanical shock and dehydration.'},
+  {cat:'Respiration & Homeostasis',q:'Some sharks are viviparous, meaning:',opts:['They lay eggs that hatch externally','They lay eggs that hatch internally (uterus)','The young develop inside the mother\'s body','They maintain constant body temperature','They have single births only'],ans:2,exp:'Viviparous = live birth — young develop inside the mother\'s body (like placental mammals). Oviparous = lay eggs. Ovoviviparous = eggs hatch inside uterus.'},
+  {cat:'Respiration & Homeostasis',q:'In an insect, trachea are used for:',opts:['Pumping air like lungs','Dissolving O₂ into blood','Passing O₂ directly to tissues','Transporting air around body','Carrying dissolved O₂ around body'],ans:2,exp:'Insect trachea carry air DIRECTLY to all body tissues. O₂ diffuses from the tracheal air into cells without blood transport — this is why insects need no haemoglobin.'},
+  {cat:'Respiration & Homeostasis',q:'Which is NOT correct about the human respiratory system?',opts:['Vital capacity is max air after maximal inhalation','Tidal volume is air in normal breath','Residual volume is air left after expiratory reserve exhaled','Cigarette smoke destroys cilia in bronchi','When exhaling, both diaphragm and rib muscles contract'],ans:4,exp:'At REST, expiration is PASSIVE — muscles relax, not contract. They only contract during forced/active expiration (e.g., blowing out candles).'},
+];
+
+// ============ QUIZ ENGINE ============
+let currentQ = 0, score = 0, answered = false;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.style.display = 'block';
+  container.innerHTML = quizQuestions.map((q, i) => `
+    <div class="quiz-question ${i===0?'current':''}" id="q${i}">
+      <div class="question-num">${q.cat} — Question ${i+1} of ${quizQuestions.length}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((opt, j) => `
+          <div class="option" onclick="selectAnswer(${i},${j})" id="opt${i}-${j}">
+            <span class="option-letter">${['A','B','C','D','E'][j]}</span>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="explanation" id="exp${i}">💡 ${q.exp}</div>
+      <button class="quiz-btn" onclick="nextQuestion()" id="nextBtn${i}" style="display:none">
+        ${i===quizQuestions.length-1 ? '🏁 Finish Quiz' : 'Next Question →'}
+      </button>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function selectAnswer(qi, choice) {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[qi];
+  document.querySelectorAll(`#q${qi} .option`).forEach((opt, i) => {
+    if (i === q.ans) opt.classList.add('correct');
+    else if (i === choice && i !== q.ans) opt.classList.add('wrong');
+  });
+  document.getElementById(`exp${qi}`).style.display = 'block';
+  document.getElementById(`nextBtn${qi}`).style.display = 'inline-block';
+  if (choice === q.ans) score++;
+  document.getElementById('quiz-score-display').textContent = `⭐ ${score} / ${quizQuestions.length}`;
+}
+
+function nextQuestion() {
+  document.getElementById(`q${currentQ}`).classList.remove('current');
+  currentQ++;
+  if (currentQ >= quizQuestions.length) { showResult(); return; }
+  document.getElementById(`q${currentQ}`).classList.add('current');
+  answered = false;
+  updateProgress();
+  document.getElementById('quiz-container').scrollIntoView({behavior:'smooth'});
+}
+
+function updateProgress() {
+  const pct = (currentQ / quizQuestions.length) * 100;
+  document.getElementById('quiz-progress').style.width = pct + '%';
+  document.getElementById('quiz-progress-text').textContent = `Q${currentQ+1} of ${quizQuestions.length}`;
+}
+
+function showResult() {
+  document.getElementById('quiz-container').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  const pct = Math.round((score/quizQuestions.length)*100);
+  document.getElementById('final-score').textContent = `${score}/${quizQuestions.length}`;
+  let msg = pct>=90?'🏆 Excellent! You are ready for the exam!':pct>=75?'👏 Great work! Keep reviewing weak areas.':pct>=60?'📚 Good start! Review topic sections and try again.':'💪 Keep studying! Use the flashcards and topic summaries.';
+  document.getElementById('final-msg').textContent = msg;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-score-display').textContent = '⭐ 0 / ' + quizQuestions.length;
+  buildQuiz();
+}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', () => {
+  buildFlashcards();
+  buildQuiz();
+});
+</script>
+</body>
+</html>
